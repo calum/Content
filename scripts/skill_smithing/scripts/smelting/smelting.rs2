@@ -270,6 +270,8 @@ if ($bar = gold_bar & inv_total(worn, gauntlets_of_goldsmithing) > 0) {
 // display ingame message
 mes(struct_param($struct, productmessage));
 // add product
+~relic_task_obj($bar); // relic hook
 inv_add(inv, $bar, 1);
 // add exp
 stat_advance(smithing, $xp);
+~relic_forge_echo($bar, 1, $xp); // relic hook
