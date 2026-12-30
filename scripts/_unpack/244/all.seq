@@ -84,7 +84,7 @@ frame7=anim_5325
 frame8=anim_5331
 
 [elemental_earth_attack]
-reachforward=true
+reachforward=yes
 frame1=anim_5312
 frame2=anim_5317
 frame3=anim_5322
@@ -104,7 +104,7 @@ frame6=anim_5318
 frame7=anim_5323
 
 [elemental_earth_death]
-reachforward=true
+reachforward=yes
 frame1=anim_5320
 frame2=anim_5326
 frame3=anim_5332
@@ -116,7 +116,7 @@ frame8=anim_5321
 delay8=20000
 
 [elemental_earth_summon]
-reachforward=true
+reachforward=yes
 frame1=anim_7807
 frame2=anim_7809
 frame3=anim_7810

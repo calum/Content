@@ -1,5 +1,5 @@
 [elemental_workshop_shield_book]
-desc=A very thickley bound book.
+desc=A very thickly bound book.
 model=inv_book
 cost=10
 tradeable=no
@@ -78,6 +78,7 @@ category=armour_shield
 weight=8oz
 param=magicdefence,6
 param=defend_anim,human_shield_defence
+param=defend_sound,blade4
 
 [elemental_workshop_ore]
 desc=This needs refining.

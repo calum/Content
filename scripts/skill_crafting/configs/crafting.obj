@@ -51,7 +51,7 @@ param=crushdefence,2
 param=magicdefence,2
 param=rangedefence,2
 param=prayerbonus,8
-param=saradominitem,1
+param=saradominitem,^true
 
 [stringsnake]
 name=Unpowered symbol
@@ -110,8 +110,7 @@ param=crushattack,2
 param=magicattack,2
 param=rangeattack,2
 param=prayerbonus,8
-param=zamorakitem,1
-tradeable=no
+param=zamorakitem,^true
 
 
 [needle]
@@ -153,7 +152,7 @@ womanwear=human_weapons_shears,6
 weight=4oz
 
 [cow_hide]
-name=Cow hide
+name=Cowhide
 desc=I should take this to the tannery.
 model=inv_cowhide
 2dxof=-1
@@ -251,7 +250,7 @@ members=yes
 [dragonhide_black]
 cost=80
 name=Dragonhide
-desc=The scaly rough hide from a Dragon
+desc=The scaly rough hide from a Dragon.
 model=inv_dragonhide
 recol1s=256
 recol1d=3171
@@ -269,7 +268,7 @@ param=color,black
 [dragonhide_red]
 cost=60
 name=Dragonhide
-desc=The scaly rough hide from a Dragon
+desc=The scaly rough hide from a Dragon.
 model=inv_dragonhide
 recol1s=256
 recol1d=8192
@@ -287,7 +286,7 @@ param=color,red
 [dragonhide_blue]
 cost=40
 name=Dragonhide
-desc=The scaly rough hide from a Dragon
+desc=The scaly rough hide from a Dragon.
 model=inv_dragonhide
 recol1s=256
 recol1d=11
@@ -305,7 +304,7 @@ param=color,blue
 [dragonhide_green]
 cost=20
 name=Dragonhide
-desc=The scaly rough hide from a Dragon
+desc=The scaly rough hide from a Dragon.
 model=inv_dragonhide
 2dxof=-1
 2dyof=-2

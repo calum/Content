@@ -225,15 +225,13 @@ active=no
 forcedecor=yes
 
 [mist]
-name=mist
-model=loc_4046
+model=mist
 length=2
 width=2
 anim=mist
 
 [misty]
-name=misty
-model=loc_4047
+model=misty
 length=2
 width=2
 anim=misty
@@ -328,6 +326,8 @@ model=ship_rope
 hillskew=yes
 sharelight=yes
 active=yes
+blockwalk=no
+op1=Cross
 
 [shades_experimentshelf]
 name=Shelf
@@ -770,7 +770,7 @@ retex1s=mossybricks
 retex1d=elfbrick
 recol2s=6340
 recol2d=17932
-op1=Return
+op1=Capture
 blockrange=no
 
 [castlewars_zamorak_stand]
@@ -778,7 +778,7 @@ name=Standard Stand
 desc=There should be a standard here!
 model=loc_4377
 blockrange=no
-op1=Return
+op1=Capture
 
 [castlewars_catapult_zamorak]
 name=Catapult
@@ -1086,7 +1086,6 @@ recol2d=5248
 wallwidth=32
 sharelight=yes
 occlude=yes
-blockrange=no
 
 [castlewars_castlebattlements_saradomin]
 model=castle_edge
@@ -1097,7 +1096,7 @@ blockrange=no
 
 [castlewars_steping_stone]
 name=Stepping stone
-desc=a very slipery stepping stone
+desc=A very slippery stepping stone
 model=game_castlewars_steping_stone
 op1=Jump-to
 active=yes
@@ -1112,6 +1111,7 @@ recol1d=12684
 length=3
 mapscene=7
 sharelight=yes
+forceapproach=north
 
 [castlewars_topstair]
 name=Staircase
@@ -1139,6 +1139,7 @@ length=3
 mapscene=7
 op1=Climb
 sharelight=yes
+forceapproach=north
 
 [castlewars_outsidestairs_zamorak]
 name=Staircase
@@ -1148,6 +1149,7 @@ length=3
 mapscene=7
 op1=Climb
 sharelight=yes
+forceapproach=north
 
 [castlewars_outsidestairs_saradomin_linked]
 name=Staircase
@@ -1174,13 +1176,13 @@ sharelight=yes
 [castlewars_barricade]
 name=Barricade
 desc=A spiky barricade.
-model=loc_4421
+model=game_castlewars_barricade
 blockrange=no
 
 [castlewars_barricade_burning]
 name=Barricade
 desc=A spiky barricade.
-model=loc_4421
+model=game_castlewars_barricade
 model2=loc_4422
 recol1s=14628
 recol1d=11458
@@ -1192,6 +1194,8 @@ ambient=40
 contrast=40
 
 [castlewars_saradomin_maindoorr]
+category=door_right_closed
+param=next_loc_stage,castlewars_saradomin_maindoorr_open
 name=Large door
 desc=A large double door.
 model=castle_doubledoorl
@@ -1201,6 +1205,8 @@ mirror=yes
 raiseobject=no
 
 [castlewars_saradomin_maindoorl]
+category=door_left_closed
+param=next_loc_stage,castlewars_saradomin_maindoorl_open
 name=Large door
 desc=A large double door.
 model=castle_doubledoorl
@@ -1209,6 +1215,8 @@ op2=Attack
 raiseobject=no
 
 [castlewars_saradomin_maindoorr_open]
+category=door_right_opened
+param=next_loc_stage,castlewars_saradomin_maindoorr
 name=Large door
 desc=A large double door.
 model=castle_doubledoorl
@@ -1217,6 +1225,8 @@ mirror=yes
 raiseobject=no
 
 [castlewars_saradomin_maindoorl_open]
+category=door_left_opened
+param=next_loc_stage,castlewars_saradomin_maindoorl
 name=Large door
 desc=A large double door.
 model=castle_doubledoorl
@@ -1224,6 +1234,8 @@ op1=Close
 raiseobject=no
 
 [castlewars_zamorak_maindoorr]
+category=door_right_closed
+param=next_loc_stage,castlewars_zamorak_maindoorr_open
 name=Large door
 desc=A large double door.
 model=castle_doubledoorl
@@ -1233,6 +1245,8 @@ mirror=yes
 raiseobject=no
 
 [castlewars_zamorak_maindoorl]
+category=door_left_closed
+param=next_loc_stage,castlewars_zamorak_maindoorl_open
 name=Large door
 desc=A large double door.
 model=castle_doubledoorl
@@ -1241,6 +1255,8 @@ op2=Attack
 raiseobject=no
 
 [castlewars_zamorak_maindoorr_open]
+category=door_right_opened
+param=next_loc_stage,castlewars_zamorak_maindoorr
 name=Large door
 desc=A large double door.
 model=castle_doubledoorl
@@ -1249,6 +1265,8 @@ mirror=yes
 raiseobject=no
 
 [castlewars_zamorak_maindoorl_open]
+category=door_left_opened
+param=next_loc_stage,castlewars_zamorak_maindoorl
 name=Large door
 desc=A large double door.
 model=castle_doubledoorl
@@ -1413,6 +1431,7 @@ mirror=yes
 
 [hs_inviswall]
 model=blank
+model2=loc_4909
 shadow=no
 mapscene=22
 
@@ -1487,7 +1506,7 @@ op1=Take-from
 
 [castlewars_table_rocks]
 name=Table
-desc=There's some rock I can use with the catupult here.
+desc=There's some rock I can use with the catapult here.
 model=furniture_bigtable
 model2=game_castlewars_table_rocks
 width=2
@@ -1526,7 +1545,7 @@ op1=Take-from
 
 [castlewars_table_pickaxes]
 name=Table
-desc=There are some toolboxes on this table.
+desc=There are some pickaxes on this table.
 model=furniture_bigtable
 model2=game_castlewars_table_pickaxes
 recol1s=15855
@@ -1536,6 +1555,7 @@ blockrange=no
 op1=Take-from
 
 [castlewars_saradomin_sidedoor]
+param=next_loc_stage,castlewars_saradomin_sidedoor_open
 name=Door
 desc=An elf-fashioned door.
 model=basic_wall
@@ -1548,6 +1568,7 @@ op1=Unlock
 raiseobject=no
 
 [castlewars_saradomin_sidedoor_open]
+param=next_loc_stage,castlewars_saradomin_sidedoor
 name=Door
 desc=An elf-fashioned door.
 model=basic_wall
@@ -1560,6 +1581,7 @@ op1=Lock
 raiseobject=no
 
 [castlewars_zamorak_sidedoor]
+param=next_loc_stage,castlewars_zamorak_sidedoor_open
 name=Door
 desc=The door is closed.
 model=basic_wall
@@ -1572,6 +1594,7 @@ op1=Unlock
 raiseobject=no
 
 [castlewars_zamorak_sidedoor_open]
+param=next_loc_stage,castlewars_zamorak_sidedoor
 name=Door
 desc=The door is closed.
 model=basic_wall
@@ -1584,28 +1607,30 @@ op1=Lock
 raiseobject=no
 
 [castlewars_saradomin_spawndoor]
-name=Door
-desc=An elf-fashioned door.
-model=basic_wall
-retex1s=wall
-retex1d=elfdoor
-recol2s=6342
-recol2d=11458
+name=Energy Barrier
+desc=Only the Saradomin team may pass.
+model=model_4874
+recol1s=15855
+recol1d=349
 active=yes
-op1=Open
+op1=Pass
+anim=castlewars_portalglow
 raiseobject=no
+ambient=100
+contrast=100
 
 [castlewars_zamorak_spawndoor]
-name=Door
-desc=The door is closed.
-model=basic_wall
-retex1s=wall
-retex1d=door
-recol2s=6342
-recol2d=11458
+name=Energy Barrier
+desc=Only the Zamorak team may pass.
+model=model_4874
+recol1s=15855
+recol1d=30753
 active=yes
-op1=Open
+op1=Pass
 raiseobject=no
+anim=castlewars_portalglow
+ambient=100
+contrast=100
 
 [castlewars_saradomin_spawntrapdoor]
 name=Trapdoor
@@ -1685,6 +1710,7 @@ name=Tap
 desc=Water comes out of this.
 model=quest_viking_tap
 active=yes
+category=watersource
 
 [castlewars_bankchest]
 name=Bank chest
@@ -2310,4 +2336,3 @@ model=outdoorfurniture_statue_malewarrior
 name=Camorra
 desc=A statue of Camorra (the Fountain of Heroes has moved downstairs.)
 model=outdoorfurniture_statue_femalewarrior
-

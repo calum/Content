@@ -8,7 +8,7 @@ recol1d=32767
 members=yes
 cost=30
 name=Druid's robe
-desc=Keeps a druids's knees nice and warm.
+desc=Keeps a druid's knees nice and warm.
 iop2=Wear
 wearpos=legs
 manwear=man_legs_robe,0
@@ -53,7 +53,7 @@ manwear=man_legs_robe,0
 womanwear=woman_legs_longskirt,0
 weight=2lb
 param=prayerbonus,5
-param=saradominitem,1
+param=saradominitem,^true
 
 [monkrobetop]
 model=inv_robetop
@@ -74,7 +74,7 @@ manwear2=man_torso_basic
 womanwear2=woman_torso_basic
 weight=2lb
 param=prayerbonus,6
-param=saradominitem,1
+param=saradominitem,^true
 
 [blackrobetop]
 model=inv_robetop

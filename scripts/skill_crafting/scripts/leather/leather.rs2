@@ -159,6 +159,11 @@ if (inv_total(inv, $leather) < $leather_count) {
     anim(null, 20);
     return;
 }
+if (stat(crafting) < $level) {
+    ~mesbox("You need a Crafting level of <tostring($level)> to make <db_getfield($product_data, craft_leather_table:name, 0)>.");
+    anim(null, 20);
+    return;
+}
 inv_del(inv, $leather, $leather_count);
 ~relic_task_obj($product); // relic hook
 inv_add(inv, $product, 1);

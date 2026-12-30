@@ -139,12 +139,12 @@ data=unlock,-1,"To view the available spells, select the\nspellbook icon on the 
 table=skill_guides
 data=name,Magic - Armour
 data=inv,skill_guide_magic_armour
-data=unlock,20,Wizard boots.
-data=unlock,40,Splitbark helm\n     (with defence 40).
-data=unlock,40,Splitbark body\n     (with defence 40).
-data=unlock,40,Splitbark legs\n     (with defence 40).
-data=unlock,40,Splitbark gauntlets\n     (with defence 40).
-data=unlock,40,Splitbark greaves\n     (with defence 40).
+data=unlock,20,Members: Wizard boots.
+data=unlock,40,Members: Splitbark helm\n     (with defence 40).
+data=unlock,40,Members: Splitbark body\n     (with defence 40).
+data=unlock,40,Members: Splitbark legs\n     (with defence 40).
+data=unlock,40,Members: Splitbark gauntlets\n     (with defence 40).
+data=unlock,40,Members: Splitbark greaves\n     (with defence 40).
 
 // ----
 
@@ -189,8 +189,8 @@ data=unlock,52,Wilderness course.
 [skill_guide_herblore]
 table=skill_guide_ops
 data=lookup,herblore
-data=op,Herbs,skill_guide_herblore_herbs
 data=op,Potions,skill_guide_herblore_potions
+data=op,Herbs,skill_guide_herblore_herbs
 
 [skill_guide_herblore_herbs]
 table=skill_guides
@@ -250,8 +250,8 @@ data=unlock,78,Zamorak potion\nTorstol & Jangerberries.
 [skill_guide_thieving]
 table=skill_guide_ops
 data=lookup,thieving
-data=op,Stalls,skill_guide_thieving_stalls
 data=op,Pickpocket,skill_guide_thieving_pickpocket
+data=op,Stalls,skill_guide_thieving_stalls
 // skill_guide_thieving_chests: inv 274
 // skill_guide_thieving_other: inv 415
 
@@ -260,12 +260,17 @@ data=op,Pickpocket,skill_guide_thieving_pickpocket
 table=skill_guides
 data=name,Thieving - Stalls
 data=inv,skill_guide_thieving_stalls
+data=unlock,2,Vegetable stall.
 data=unlock,5,Cake stall.
 data=unlock,5,Tea stall.
+data=unlock,5,Crafting stall.
+data=unlock,5,Monkey food stall.
 data=unlock,20,Silk stall.
 data=unlock,35,Fur stall.
 data=unlock,42,Fish stall.
 data=unlock,50,Silver stall.
+data=unlock,65,Magic stall.
+data=unlock,65,Scimitar stall.
 data=unlock,65,Spices stall.
 data=unlock,75,Gems stall.
 
@@ -373,6 +378,7 @@ data=unlock,66,Members: Air battlestaff.
 [skill_guide_crafting_armour]
 table=skill_guides
 data=name,Crafting - Armour
+data=advancement,Able to make:
 data=inv,skill_guide_crafting_armour
 data=unlock,1,Leather gloves.
 data=unlock,7,Leather boots.
@@ -913,6 +919,7 @@ data=op,Darts,skill_guide_fletching_darts
 [skill_guide_fletching_bows]
 table=skill_guides
 data=name,Fletching - Bows
+data=advancement,Able to fletch:
 data=inv,skill_guide_fletching_bows
 data=unlock,5,Shortbows.
 data=unlock,10,Longbows.

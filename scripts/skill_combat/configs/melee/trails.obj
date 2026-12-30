@@ -6,11 +6,9 @@ cost=200
 weight=10oz
 members=yes
 wearpos=feet
-model=inv_boots
-recol1s=7298
-recol1d=256
-manwear=man_feet_boots,0
-womanwear=woman_feet_boots,0
+model=inv_boots_ranger
+manwear=man_feet_boots_ranger,0
+womanwear=woman_feet_boots_ranger,0
 iop2=Wear
 2dxof=1
 2dyof=-6
@@ -337,7 +335,8 @@ param=slashdefence,80
 param=crushdefence,72
 param=magicdefence,-6
 param=rangedefence,80
-param=zamorakitem,1
+param=zamorakitem,^true
+param=defend_sound,swordclash3
 
 [rune_platelegs_zamorak]
 name=Zamorak platelegs
@@ -366,7 +365,7 @@ param=slashdefence,49
 param=crushdefence,47
 param=magicdefence,-4
 param=rangedefence,49
-param=zamorakitem,1
+param=zamorakitem,^true
 
 [rune_full_helm_zamorak]
 name=Zamorak full helm
@@ -399,7 +398,7 @@ param=slashdefence,32
 param=crushdefence,27
 param=magicdefence,-1
 param=rangedefence,30
-param=zamorakitem,1
+param=zamorakitem,^true
 
 [rune_kiteshield_zamorak]
 name=Zamorak kiteshield
@@ -431,7 +430,8 @@ param=crushdefence,46
 param=magicdefence,-1
 param=rangedefence,46
 param=defend_anim,human_shield_defence
-param=zamorakitem,1
+param=zamorakitem,^true
+param=defend_sound,swordclash6
 
 [rune_platebody_saradomin]
 name=Saradomin plate
@@ -467,7 +467,8 @@ param=slashdefence,80
 param=crushdefence,72
 param=magicdefence,-6
 param=rangedefence,80
-param=saradominitem,1
+param=saradominitem,^true
+param=defend_sound,swordclash3
 
 [rune_platelegs_saradomin]
 name=Saradomin legs
@@ -496,7 +497,7 @@ param=slashdefence,49
 param=crushdefence,47
 param=magicdefence,-4
 param=rangedefence,49
-param=saradominitem,1
+param=saradominitem,^true
 
 [rune_full_helm_saradomin]
 name=Saradomin full
@@ -529,7 +530,7 @@ param=slashdefence,32
 param=crushdefence,27
 param=magicdefence,-1
 param=rangedefence,30
-param=saradominitem,1
+param=saradominitem,^true
 
 [rune_kiteshield_saradomin]
 name=Saradomin kite
@@ -561,7 +562,8 @@ param=crushdefence,46
 param=magicdefence,-1
 param=rangedefence,46
 param=defend_anim,human_shield_defence
-param=saradominitem,1
+param=saradominitem,^true
+param=defend_sound,swordclash6
 
 [rune_platebody_guthix]
 name=Guthix platebody
@@ -595,7 +597,8 @@ param=slashdefence,80
 param=crushdefence,72
 param=magicdefence,-6
 param=rangedefence,80
-param=guthixitem,1
+param=guthixitem,^true
+param=defend_sound,swordclash3
 
 [rune_platelegs_guthix]
 name=Guthix platelegs
@@ -624,7 +627,7 @@ param=slashdefence,49
 param=crushdefence,47
 param=magicdefence,-4
 param=rangedefence,49
-param=guthixitem,1
+param=guthixitem,^true
 
 [rune_full_helm_guthix]
 name=Guthix full helm
@@ -657,7 +660,7 @@ param=slashdefence,32
 param=crushdefence,27
 param=magicdefence,-1
 param=rangedefence,30
-param=guthixitem,1
+param=guthixitem,^true
 
 [rune_kiteshield_guthix]
 name=Guthix kiteshield
@@ -689,7 +692,8 @@ param=crushdefence,46
 param=magicdefence,-1
 param=rangedefence,46
 param=defend_anim,human_shield_defence
-param=guthixitem,1
+param=guthixitem,^true
+param=defend_sound,swordclash6
 
 [black_platebody_trim]
 name=Black platebody (t)
@@ -721,6 +725,7 @@ param=slashdefence,40
 param=crushdefence,30
 param=magicdefence,-6
 param=rangedefence,40
+param=defend_sound,sword_hit2
 
 [black_platelegs_trim]
 name=Black platelegs (t)
@@ -812,6 +817,7 @@ param=crushdefence,18
 param=magicdefence,-1
 param=rangedefence,18
 param=defend_anim,human_shield_defence
+param=defend_sound,blade5
 
 [black_platebody_gold]
 name=Black platebody (g)
@@ -843,6 +849,7 @@ param=slashdefence,40
 param=crushdefence,30
 param=magicdefence,-6
 param=rangedefence,40
+param=defend_sound,sword_hit2
 
 [black_platelegs_gold]
 name=Black platelegs (g)
@@ -911,7 +918,7 @@ model=inv_kiteshield
 recol1s=15855
 recol1d=3171
 recol2s=14798
-recol2d=3171
+recol2d=31366
 recol3s=7296
 recol3d=31366
 2dxof=-6
@@ -934,6 +941,7 @@ param=crushdefence,18
 param=magicdefence,-1
 param=rangedefence,18
 param=defend_anim,human_shield_defence
+param=defend_sound,blade5
 
 [adamant_platebody_trim]
 name=Adam platebody (t)
@@ -965,6 +973,7 @@ param=slashdefence,63
 param=crushdefence,55
 param=magicdefence,-6
 param=rangedefence,63
+param=defend_sound,sword_hit2
 
 [adamant_platelegs_trim]
 name=Adam platelegs (t)
@@ -1087,6 +1096,7 @@ param=slashdefence,63
 param=crushdefence,55
 param=magicdefence,-6
 param=rangedefence,63
+param=defend_sound,sword_hit2
 
 [adamant_platelegs_gold]
 name=Adam platelegs (g)
@@ -1123,7 +1133,7 @@ model=inv_kiteshield
 recol1s=15855
 recol1d=6438
 recol2s=14798
-recol2d=6438
+recol2d=31366
 recol3s=7296
 recol3d=31366
 2dxof=-6
@@ -1209,6 +1219,7 @@ param=slashdefence,80
 param=crushdefence,72
 param=magicdefence,-6
 param=rangedefence,80
+param=defend_sound,swordclash3
 
 [rune_platelegs_gold]
 name=Rune platelegs (g)
@@ -1279,7 +1290,7 @@ recol1d=6476
 recol2s=7296
 recol2d=31366
 recol3s=14798
-recol3d=6476
+recol3d=31366
 2dxof=-6
 2dyof=-14
 2dzoom=1560
@@ -1300,6 +1311,7 @@ param=crushdefence,46
 param=magicdefence,-1
 param=rangedefence,46
 param=defend_anim,human_shield_defence
+param=defend_sound,swordclash6
 
 [rune_platebody_trim]
 name=Rune platebody (t)
@@ -1331,6 +1343,7 @@ param=slashdefence,80
 param=crushdefence,72
 param=magicdefence,-6
 param=rangedefence,80
+param=defend_sound,swordclash3
 
 [rune_platelegs_trim]
 name=Rune platelegs (t)
@@ -1422,6 +1435,7 @@ param=crushdefence,46
 param=magicdefence,-1
 param=rangedefence,46
 param=defend_anim,human_shield_defence
+param=defend_sound,swordclash6
 
 [black_plateskirt_trim]
 name=Black plateskirt (t)
@@ -1639,7 +1653,7 @@ param=slashdefence,49
 param=crushdefence,47
 param=magicdefence,-4
 param=rangedefence,49
-param=zamorakitem,1
+param=zamorakitem,^true
 
 [rune_plateskirt_saradomin]
 name=Saradomin skirt
@@ -1671,7 +1685,7 @@ param=slashdefence,49
 param=crushdefence,47
 param=magicdefence,-4
 param=rangedefence,49
-param=saradominitem,1
+param=saradominitem,^true
 
 [rune_plateskirt_guthix]
 name=Guthix plateskirt
@@ -1703,7 +1717,7 @@ param=slashdefence,49
 param=crushdefence,47
 param=magicdefence,-4
 param=rangedefence,49
-param=guthixitem,1
+param=guthixitem,^true
 
 [rune_platebody_goldplate]
 name=Gilded platebody

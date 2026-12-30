@@ -2,10 +2,15 @@ name: Verify Content
 
 on:
   pull_request:
+    paths:
+    - '**'
+    - '!.github/workflows/**'
+    - '.github/workflows/content.yml'
   push:
     paths:
-    - '.github/workflows/content.yml'
     - '**'
+    - '!.github/workflows/**'
+    - '.github/workflows/content.yml'
   workflow_dispatch:
 
 jobs:
@@ -22,7 +27,7 @@ jobs:
       uses: actions/checkout@v6
       with:
         repository: LostCityRS/Engine-TS
-        ref: '274'
+        ref: '289'
         path: engine
 
     - name: Install Node.js
