@@ -127,6 +127,7 @@ inv_del(inv, $ingredient, 1);
 inv_del(inv, plain_pizza, 1);
 //add pizza with topping
 inv_add(inv, struct_param($struct, product), 1);
+~relic_task_obj(struct_param($struct, product), 1); // relic hook
 //give xp
 stat_advance(cooking, struct_param($struct, productexp));
 //display message

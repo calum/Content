@@ -174,12 +174,14 @@ if (stat_random(fishing, 5, 5) = true) {
 // mackerel
 if (stat_random(fishing, 5, 65) = true) {
     inv_add(inv, raw_mackerel, 1);
+    ~relic_task_obj(raw_mackerel, 1); // relic hook
     mes("You catch a mackerel.");
     stat_advance(fishing, 200);
 }
 // another mackerel
 if (stat_random(fishing, 10, 10) = true) {
     inv_add(inv, raw_mackerel, 1);
+    ~relic_task_obj(raw_mackerel, 1); // relic hook
     mes("You catch a mackerel.");
     stat_advance(fishing, 200);
 }
@@ -202,6 +204,7 @@ if ($level < 23) {
 }
 if (stat_random(fishing, 4, 55) = true) {
     inv_add(inv, raw_cod, 1);
+    ~relic_task_obj(raw_cod, 1); // relic hook
     mes("You catch a cod.");
     stat_advance(fishing, 450);
 }
