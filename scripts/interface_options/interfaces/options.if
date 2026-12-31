@@ -638,3 +638,17 @@ shadowed=yes
 text=Relics
 colour=0xFF981F
 overcolour=0xFFFFFF
+
+[relic_mastery]
+type=text
+x=4
+y=156
+buttontype=normal
+width=50
+height=14
+center=yes
+font=p12_full
+shadowed=yes
+text=Mastery
+colour=0xFF981F
+overcolour=0xFFFFFF
