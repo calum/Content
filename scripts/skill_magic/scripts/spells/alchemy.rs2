@@ -4,6 +4,7 @@
 [label,magic_spell_high_alch](int $spell, obj $item)
 if_settabactive(^tab_magic);
 if_close;
+if (~relic_transmute_try($spell, $item) = true) return; // relic hook
 // look for spell in db
 def_dbrow $spell_data = ~get_spell_data($spell);
 if (~check_spell_requirements($spell_data) = false) {
@@ -45,6 +46,7 @@ p_delay(3);
 [label,magic_spell_low_alch](int $spell, obj $item)
 if_settabactive(^tab_magic); // osrs always sets tab back
 if_close;
+if (~relic_transmute_try($spell, $item) = true) return; // relic hook
 // look for spell in db
 def_dbrow $spell_data = ~get_spell_data($spell);
 if (~check_spell_requirements($spell_data) = false) {

@@ -193,7 +193,7 @@ while ($count >= 0) {
     if ($roll >= $reward_rarity_denominator) {
         def_int $quantity_roll = ~random_range($reward_quantity_min, $reward_quantity_max);
         // Pickpocketing can reward more than 1.
-        inv_add(inv, $reward, $quantity_roll);
+        ~relic_loot_add($reward, $quantity_roll); // relic hook
     }
 
     $count = calc($count - 1);
@@ -221,7 +221,7 @@ while ($count >= 0) {
         if ($reward = bread) {
             sound_synth(pick, 1, 0);
         }
-        inv_add(inv, $reward, $reward_count);
+        ~relic_loot_add($reward, $reward_count); // relic hook
         ~relic_stolen($reward); // relic hook
         mes("You steal <$reward_message>.");
         return;
