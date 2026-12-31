@@ -678,3 +678,6 @@
 681=mrew_owned
 690=mrew_bp_kind
 691=mrew_bp_count
+700=mrew_ron_armed
+701=mrew_ron_charges
+702=mrew_ron_next

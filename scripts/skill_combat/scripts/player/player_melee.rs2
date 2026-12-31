@@ -18,8 +18,8 @@ if (npc_stat(hitpoints) = 0) {
 // check hit, give combat xp
 def_int $damage = 0;
 if (~player_npc_hit_roll(%damagetype) = true) {
-    def_int $dealt_max = ~pvm_melee_max_dealt(%com_maxhit);
-    $damage = ~ma_enhanced_damage(~mastery_roll(^mastery_class_melee, $dealt_max), $dealt_max); // mad angel hook (mods/madangel) // mastery hook
+    def_int $dealt_max = ~pvm_melee_max_dealt(~mrew_melee_maxhit(%com_maxhit)); // reward hook
+    $damage = ~ma_enhanced_damage(~mrew_melee_roll($dealt_max), $dealt_max); // mad angel hook (mods/madangel) // mastery hook, reward hook (~mrew_melee_roll)
     def_int $damage_capped = min($damage, npc_stat(hitpoints));
     ~give_combat_experience(%damagestyle, $damage_capped, %npc_combat_xp_multiplier);
     npc_heropoints($damage_capped);
@@ -47,8 +47,8 @@ if (npc_param(defend_sound) ! null) {
 if ($weapon = null) {
     %action_delay = add(map_clock, ~relic_delay_melee(~mastery_speed(4))); // relic hook // mastery hook
 } else {
-    %action_delay = add(map_clock, ~relic_delay_melee(~mastery_speed(oc_param($weapon, attackrate)))); // relic hook // mastery hook
+    %action_delay = add(map_clock, ~relic_delay_melee(~mastery_speed(~mrew_attackrate($weapon)))); // relic hook // mastery hook // reward hook
 }
 
 p_opnpc(2);
-~mastery_after_melee($damage); // mastery hook
+~mastery_after_melee(~mrew_after_melee($damage)); // mastery hook // reward hook

@@ -232,6 +232,7 @@ if ($maxhit ! null) {
 // spell visual
 spotanim_npc(db_getfield($spell_data, magic_spell_table:spotanim_target, 0), $duration);
 ~mastery_after_spell($spell_data, $maxhit, $damage, ^true, $duration); // mastery hook
+def_int $slam = ~mrew_after_ranged($damage); // reward hook
 
 
 [proc,pvm_spell_fail](dbrow $spell_data, int $duration)
@@ -251,6 +252,7 @@ spotanim_npc(failedspell_impact, 92, $duration);
 
 npc_queue(2, null, 0); // pass -1 thru damage queue
 ~mastery_after_spell($spell_data, null, 0, ^false, $duration); // mastery hook
+def_int $slam = ~mrew_after_ranged(0); // reward hook
 
 
 [proc,pvm_stat_change_effect](dbrow $spell_data)

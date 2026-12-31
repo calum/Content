@@ -79,6 +79,7 @@ if (~in_castlewars_game(coord) = true | ~in_castlewars_waitingroom(coord) = true
     return;
 }
 p_telejump($coord);
+~mrew_rondache_clear; // reward hook
 cam_reset;
 anim(null, 0);
 // todo: ensure this proc is used for other teleports too

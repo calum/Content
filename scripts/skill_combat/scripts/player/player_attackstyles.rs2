@@ -118,9 +118,10 @@ if ($obj = null | (map_members = ^false & oc_members($obj) = true)) {
     ~weapon_category_tab_attack_unarmed($obj);
     return;
 }
+~mrew_heavysword_texts($obj); // reward hook
 switch_category (oc_category($obj)) {
     // melee
-    case weapon_2h_sword : ~weapon_category_tab_attack(combat_heavysword:preview, combat_heavysword:name, combat_heavysword, $obj, combat_heavysword:specbar_layer);
+    case weapon_2h_sword, weapon_obligator : ~weapon_category_tab_attack(combat_heavysword:preview, combat_heavysword:name, combat_heavysword, $obj, combat_heavysword:specbar_layer);
     case weapon_axe : ~weapon_category_tab_attack(combat_axe:preview, combat_axe:name, combat_axe, $obj, combat_axe:specbar_layer);
     case weapon_blunt, flowers : ~weapon_category_tab_attack(combat_blunt:preview, combat_blunt:name, combat_blunt, $obj, combat_blunt:specbar_layer);
     case weapon_pickaxe : ~weapon_category_tab_attack(combat_pickaxe:preview, combat_pickaxe:name, combat_pickaxe, $obj, combat_pickaxe:specbar_layer);
@@ -187,9 +188,10 @@ if ($obj = null | (map_members = ^false & oc_members($obj) = true)) {
     ~.weapon_category_tab_attack_unarmed($obj);
     return;
 }
+~.mrew_heavysword_texts($obj); // reward hook
 switch_category (oc_category($obj)) {
     // melee
-    case weapon_2h_sword : ~.weapon_category_tab_attack(combat_heavysword:preview, combat_heavysword:name, combat_heavysword, $obj, combat_heavysword:specbar_layer);
+    case weapon_2h_sword, weapon_obligator : ~.weapon_category_tab_attack(combat_heavysword:preview, combat_heavysword:name, combat_heavysword, $obj, combat_heavysword:specbar_layer);
     case weapon_axe : ~.weapon_category_tab_attack(combat_axe:preview, combat_axe:name, combat_axe, $obj, combat_axe:specbar_layer);
     case weapon_blunt, flowers : ~.weapon_category_tab_attack(combat_blunt:preview, combat_blunt:name, combat_blunt, $obj, combat_blunt:specbar_layer);
     case weapon_pickaxe : ~.weapon_category_tab_attack(combat_pickaxe:preview, combat_pickaxe:name, combat_pickaxe, $obj, combat_pickaxe:specbar_layer);

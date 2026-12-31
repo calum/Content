@@ -105,6 +105,7 @@ switch_int(%damagetype) {
 %com_defendanim = ~combat_defend_anim($weapon, $shield);
 %armourhitsound = ~combat_defend_sound($shield);
 ~mastery_gear($strengthbonus, $rangebonus, $prayerbonus, calc($stabdefence + $slashdefence + $crushdefence + $magicdefence + $rangedefence), $effective_strength, $effective_ranged, $effective_defence); // mastery hook
+~mrew_gear; // reward hook
 
 [proc,.player_combat_stat]
 def_int $stabattack;

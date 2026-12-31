@@ -61,7 +61,7 @@ npc_anim(npc_param(defend_anim), sub($delay, 30)); // delay npc this tick
 if (npc_param(defend_sound) ! null) {
     sound_synth(npc_param(defend_sound), 1, sub($delay, 30)); // delay 1 client tick for the hit queue
 }
-~mastery_after_ranged($damage, $ammo, calc($delay / 30)); // mastery hook
+~mastery_after_ranged(~mrew_after_ranged($damage), $ammo, calc($delay / 30)); // mastery hook // reward hook
 
 [proc,player_ranged_check_ammo](obj $rhand)(obj)
 if ($rhand = mrew_toxic_blowpipe) { return(~mrew_bp_ammo); } // reward hook

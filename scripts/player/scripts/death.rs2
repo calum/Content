@@ -31,6 +31,7 @@ mes("Oh dear you are dead!");
 
 ~combat_clearqueue;
 clearqueue(player_death);
+~mrew_rondache_clear; // reward hook
 
 def_obj $prev_wep = inv_getobj(worn, ^wearpos_rhand);
 def_boolean $bonus = ~relic_bonus_death; // relic hook: bonus boss fight in the KBD lair, keep everything
