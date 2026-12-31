@@ -681,3 +681,8 @@
 700=mrew_ron_armed
 701=mrew_ron_charges
 702=mrew_ron_next
+710=mrew_zorya_charges
+711=mrew_zorya_paid
+712=mrew_zorya_given
+713=mrew_zorya_stored
+714=mrew_zorya_until

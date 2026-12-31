@@ -18,6 +18,7 @@ if (~player_in_combat_check = false) {
     return;
 }
 ~relic_minion_mark; // relic hook
+if (~mrew_tome_wielded = true) { @mrew_tome_attack; } // reward hook
 if (~sa_enabled = true) {
     @player_special_attack;
 }
@@ -40,6 +41,7 @@ if (($attackrange <= 1) | npc_range(coord) > $attackrange) {
 
 [label,player_combat_start_nomulti]
 ~relic_minion_mark; // relic hook
+if (~mrew_tome_wielded = true) { @mrew_tome_attack; } // reward hook
 if (~sa_enabled = true) {
     @player_special_attack;
 }
@@ -169,5 +171,6 @@ if ($rhand ! null) {
     if (%damagestyle = ^style_ranged_longrange) {
         $attackrange = min(add($attackrange, 2), 10);
     }
+    $attackrange = ~mrew_magic_range($rhand, $attackrange); // reward hook
 }
 return($attackrange);

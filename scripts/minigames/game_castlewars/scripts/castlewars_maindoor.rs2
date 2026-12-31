@@ -117,6 +117,7 @@ if (~castlewars_door_roll = true) {
         case ^crush_style : $damage = scale($damage, 100, 35); // osrs: 17 -> 5, 18 -> 6
         case ^slash_style : $damage = scale($damage, 100, 50); // osrs: 24 -> 12, 23 -> 11
         case ^ranged_style : $damage = scale($damage, 100, 35); // osrs: 17 -> 5, 18 -> 6
+        case ^magic_style : $damage = 0; // reward hook: Zorya's tome does not hurt the door
     }
 }
 ~castlewars_door_damage($team, $damage);

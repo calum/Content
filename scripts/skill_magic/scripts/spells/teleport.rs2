@@ -86,6 +86,7 @@ anim(null, 0);
 ~post_tele_checks;
 
 [proc,post_tele_checks]
+~mrew_magic_teleported; // reward hook
 ~reset_haunted_levers;
 def_int $rum = inv_total(inv, karamja_rum);
 if ($rum > 0) {

@@ -136,6 +136,8 @@ switch_category (oc_category($obj)) {
     case weapon_bow : ~weapon_category_tab_attack(combat_bow:preview, combat_bow:name, combat_bow, $obj, combat_bow:specbar_layer);
     case weapon_crossbow : ~weapon_category_tab_attack(combat_crossbow:preview, combat_crossbow:name, combat_crossbow, $obj, combat_crossbow:specbar_layer);
     case weapon_thrown, weapon_javelin : ~weapon_category_tab_attack(combat_thrown:preview, combat_thrown:name, combat_thrown, $obj, combat_thrown:specbar_layer);
+        if_settext(combat_thrown:com_12, "Rapid"); // reward hook
+    case weapon_powered : ~mrew_zorya_tab($obj); // reward hook
     // magic
     case weapon_staff : ~weapon_category_tab_attack(combat_staff_2:preview, combat_staff_2:name, combat_staff_2, $obj, null);
     // unarmed everything else
@@ -206,6 +208,8 @@ switch_category (oc_category($obj)) {
     case weapon_bow : ~.weapon_category_tab_attack(combat_bow:preview, combat_bow:name, combat_bow, $obj, combat_bow:specbar_layer);
     case weapon_crossbow : ~.weapon_category_tab_attack(combat_crossbow:preview, combat_crossbow:name, combat_crossbow, $obj, combat_crossbow:specbar_layer);
     case weapon_thrown, weapon_javelin : ~.weapon_category_tab_attack(combat_thrown:preview, combat_thrown:name, combat_thrown, $obj, combat_thrown:specbar_layer);
+        .if_settext(combat_thrown:com_12, "Rapid"); // reward hook
+    case weapon_powered : ~.weapon_category_tab_attack(combat_thrown:preview, combat_thrown:name, combat_thrown, $obj, combat_thrown:specbar_layer); // reward hook
     // magic
     case weapon_staff : ~.weapon_category_tab_attack(combat_staff_2:preview, combat_staff_2:name, combat_staff_2, $obj, null);
     // unarmed everything else

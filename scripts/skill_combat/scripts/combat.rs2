@@ -36,6 +36,7 @@ switch_category(oc_category($weapon)) {
     case weapon_staff : return(weapon_staff_table);
     case weapon_claws : return(weapon_claws_table);
     case weapon_polearm : return(weapon_polearm_table);
+    case weapon_powered : return(weapon_powered_table); // reward hook
     case default : return(weapon_unarmed_table);
 }
 
@@ -58,6 +59,7 @@ switch_int($damagestyle) {
     case ^style_melee_controlled : return(1, 1, 1, 0);
     case ^style_ranged_accurate : return(0, 0, 0, 3);
     case ^style_ranged_longrange : return(0, 0, 3, 0);
+    case ^style_magic_defensive : return(0, 0, 3, 0); // reward hook
     case default : return(0, 0, 0, 0);
 }
 
@@ -84,6 +86,7 @@ switch_int ($damagetype) {
     case ^slash_style : return(oc_param($weapon, slashattack_anim), oc_param($weapon, slash_sound));
     case ^crush_style : return(oc_param($weapon, crushattack_anim), oc_param($weapon, crush_sound));
     case ^ranged_style : return(oc_param($weapon, rangeattack_anim), oc_param($weapon, rangeattack_sound));
+    case ^magic_style : return(mrew_tome_attack, null); // reward hook
 }
 
 // default multiplier is 1000

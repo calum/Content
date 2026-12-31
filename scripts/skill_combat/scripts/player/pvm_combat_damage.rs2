@@ -88,6 +88,7 @@ if(npc_type = horror_dagganoth_melee | npc_type = horror_dagganoth_ranged) {
     return (0);
 }
 
+$maxhit = ~mrew_magic_spell_max($spell, $maxhit); // reward hook
 $maxhit = ~mastery_magic_max($spell, $maxhit); // mastery hook
 $maxhit = ~relic_dealt(min($maxhit, npc_param(max_dealt))); // relic hook
 def_int $damage = ~ma_enhanced_damage(~mastery_roll(^mastery_class_magic, $maxhit), $maxhit); // mad angel hook (mods/madangel) // mastery hook

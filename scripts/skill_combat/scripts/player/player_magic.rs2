@@ -76,7 +76,7 @@ if (~pvm_debuff_allowed($spell_data) = false) {
 }
 def_int $duration = ~pvm_spell_cast($spell_data);
 // if player DOESNT splash:
-if (~player_npc_hit_roll(^magic_style) = true) {
+if (~mrew_magic_hit_roll(~mrew_magic_spell_accuracy($spell_data)) = true) { // reward hook
     ~pvm_spell_success($spell_data, ~magic_spell_maxhit($spell_data), $duration);
     ~pvm_stat_change_effect($spell_data);
     ~pvm_freeze_effect($spell_data);
