@@ -27,6 +27,7 @@ if (.finduid(%duel2accept) = true) {
     }
 
     p_stopaction;
+    ~mastery_enter_minigame; // mastery hook
     // only deactive prayers if no prayers is selected. based off: https://imgur.com/ETH1z4L
     if (testbit(%dueloptions, ^no_prayer) = ^true) {
         ~prayer_deactivate_all;

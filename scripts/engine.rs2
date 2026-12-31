@@ -908,7 +908,7 @@
 // info: Move an object from one secondary inventory to another (first free slot) and uncert it
 [command,.inv_moveitem_uncert](inv $from_inv, inv $to_inv, obj $obj, int $count)
 // info: Set the $slot in $inv to $object x $count
-[command,inv_setslot](inv $inv, int $slot, namedobj $obj, int $count)
+[command,inv_setslot](inv $inv, int $slot, obj $obj, int $count) // mastery hook: obj accepted (regenerated ammo)
 // info: Set the $slot in secondary $inv to $object x $count
 [command,.inv_setslot](inv $inv, int $slot, namedobj $obj, int $count)
 // info: Return the total number of $obj in $inv

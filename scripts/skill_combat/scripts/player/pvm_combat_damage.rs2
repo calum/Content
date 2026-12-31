@@ -1,5 +1,5 @@
 [proc,pvm_melee_damage](int $maxhit)(int)
-return (randominc(~pvm_melee_max_dealt($maxhit)));
+return (~mastery_roll(^mastery_class_melee, ~pvm_melee_max_dealt($maxhit))); // mastery hook
 
 // the capped max hit the damage is rolled from, so the main attack can hand it to ~ma_enhanced_damage
 [proc,pvm_melee_max_dealt](int $maxhit)(int)
@@ -16,12 +16,13 @@ if (npc_param(undead) = ^true & inv_total(worn, crystalshard_necklace) > 0) {
     $maxhit = scale(7, 6, $maxhit); // seems like damage bonus... todo: figure this out
 }
 
+$maxhit = ~mastery_melee_max($maxhit); // mastery hook
 return (~relic_dealt(min($maxhit, npc_param(max_dealt)))); // relic hook
 
 
 
 [proc,pvm_ranged_damage](int $maxhit)(int)
-return (randominc(~pvm_ranged_max_dealt($maxhit)));
+return (~mastery_roll(^mastery_class_ranged, ~pvm_ranged_max_dealt($maxhit))); // mastery hook
 
 // the capped max hit the damage is rolled from, so the main attack can hand it to ~ma_enhanced_damage
 [proc,pvm_ranged_max_dealt](int $maxhit)(int)
@@ -44,6 +45,7 @@ if (inv_total(worn, holy_water) > 0) {
     }
 }
 
+$maxhit = ~mastery_ranged_max($maxhit); // mastery hook
 return (~relic_dealt(min($maxhit, npc_param(max_dealt)))); // relic hook
 
 
@@ -85,8 +87,9 @@ if(npc_type = horror_dagganoth_melee | npc_type = horror_dagganoth_ranged) {
     return (0);
 }
 
+$maxhit = ~mastery_magic_max($spell, $maxhit); // mastery hook
 $maxhit = ~relic_dealt(min($maxhit, npc_param(max_dealt))); // relic hook
-def_int $damage = ~ma_enhanced_damage(randominc($maxhit), $maxhit); // mad angel hook (mods/madangel)
+def_int $damage = ~ma_enhanced_damage(~mastery_roll(^mastery_class_magic, $maxhit), $maxhit); // mad angel hook (mods/madangel) // mastery hook
 
 if(npc_type = salarin_the_twisted) {
     // strike spells are the only way to damage salarin the twisted, the damage is fixed 9-12

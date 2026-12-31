@@ -19,7 +19,7 @@ if (%sa_energy = ^sa_max_energy) {
 %sa_energy = max(sub(%sa_energy, $energy_used), 0);
 
 [proc,set_sa_vars](int $energy_used)
-~sub_sa_energy($energy_used);
+~sub_sa_energy(~mastery_spec_cost($energy_used)); // mastery hook
 %sa_attack = ^false;
 
 [proc,sa_reset]

@@ -163,6 +163,7 @@ return(true);
 
 [proc,pvm_spell_cast](dbrow $spell_data)(int)
 ~delete_spell_runes($spell_data);
+~mastery_spell_cast($spell_data); // mastery hook
 ~give_spell_xp($spell_data);
 
 // in osrs you can only defensive cast with a staff. Not sure if this is the case in 2004
@@ -181,7 +182,7 @@ if (db_getfieldcount($spell_data, magic_spell_table:spotanim_origin) > 0) {
     spotanim_pl(db_getfield($spell_data, magic_spell_table:spotanim_origin, 0), 92, 0);
 }
 // shoot spell projectile
-%action_delay = add(map_clock, ~relic_delay(~relic_cast_delay(5))); // relic hook
+%action_delay = add(map_clock, ~relic_delay(~relic_cast_delay(~mastery_cast_speed(5)))); // relic hook // mastery hook
 def_int $duration = 0;
 if (db_getfieldcount($spell_data, magic_spell_table:spotanim_proj) > 0) {
     $duration = ~npc_projectile(coord, npc_uid, db_getfield($spell_data, magic_spell_table:spotanim_proj, 0));
@@ -229,6 +230,7 @@ if ($maxhit ! null) {
 }
 // spell visual
 spotanim_npc(db_getfield($spell_data, magic_spell_table:spotanim_target, 0), $duration);
+~mastery_after_spell($spell_data, $maxhit, $damage, ^true, $duration); // mastery hook
 
 
 [proc,pvm_spell_fail](dbrow $spell_data, int $duration)
@@ -247,6 +249,7 @@ spotanim_npc(failedspell_impact, 92, $duration);
 ~npc_retaliate(0);
 
 npc_queue(2, null, 0); // pass -1 thru damage queue
+~mastery_after_spell($spell_data, null, 0, ^false, $duration); // mastery hook
 
 
 [proc,pvm_stat_change_effect](dbrow $spell_data)

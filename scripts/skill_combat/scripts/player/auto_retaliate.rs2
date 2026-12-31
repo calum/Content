@@ -1,5 +1,6 @@
 [queue,playerhit_n_retaliate](npc_uid $nid)
 ~combat_preventlogout;
+~mastery_attacked($nid); // mastery hook
 if(~mm_wearing_greegree = true) {
     // this might actually be damage queue, I think can be tested in pvp
     strongqueue(force_unequip_greegree, 0, 0);

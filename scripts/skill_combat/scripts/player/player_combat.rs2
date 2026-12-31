@@ -6,7 +6,7 @@ if (~mm_wearing_greegree = true) { // checks before attackrange
     ~mesbox("You cannot attack as a monkey.");
     return;
 }
-def_int $attackrange = ~player_attackrange(inv_getobj(worn, ^wearpos_rhand));
+def_int $attackrange = ~mastery_attack_range(~player_attackrange(inv_getobj(worn, ^wearpos_rhand))); // mastery hook
 if (($attackrange <= 1 & ~player_in_combat_check = false) | npc_range(coord) > $attackrange) {
     p_aprange($attackrange);
     return;
@@ -30,7 +30,7 @@ if (~player_autocast_enabled = true) {
 
 // same thing as above but no incombat check, used for some boss fights
 [label,player_combat_start_ap_nomulti]
-def_int $attackrange = ~player_attackrange(inv_getobj(worn, ^wearpos_rhand));
+def_int $attackrange = ~mastery_attack_range(~player_attackrange(inv_getobj(worn, ^wearpos_rhand))); // mastery hook
 if (($attackrange <= 1) | npc_range(coord) > $attackrange) {
     p_aprange($attackrange);
     return;
@@ -55,6 +55,11 @@ if (~ma_enhanced_accuracy = true) { // mad angel hook (mods/madangel)
 }
 def_int $attack_roll = ~pvm_attack_roll($damagetype);
 def_int $defence_roll = ~npc_defence_roll_specific($damagetype);
+switch_int (~mastery_hit_roll($damagetype, $attack_roll, $defence_roll)) { // mastery hook
+    case 1 : return(true);
+    case 0 : return(false);
+    case default : $attack_roll = $attack_roll;
+}
 if (randominc($attack_roll) > randominc($defence_roll)) {
     return(true);
 }

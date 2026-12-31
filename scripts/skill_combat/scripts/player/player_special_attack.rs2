@@ -15,9 +15,10 @@ if (npc_stat(hitpoints) = 0) {
     return;
 }
 def_obj $weapon = inv_getobj(worn, ^wearpos_rhand);
-%action_delay = add(map_clock, ~relic_delay(oc_param($weapon, attackrate))); // relic hook
+%action_delay = add(map_clock, ~relic_delay(~mastery_speed(oc_param($weapon, attackrate)))); // relic hook // mastery hook
 p_opnpc(2);
 ~relic_hook(^relic_hook_special_attack, 1); // relic hook
+~mastery_spec_start; // mastery hook
 switch_obj($weapon) {
     case dragon_dagger, dragon_dagger_p : @pvm_dragon_dagger_sa;
     case dragon_longsword : @pvm_dragon_longsword_sa;
