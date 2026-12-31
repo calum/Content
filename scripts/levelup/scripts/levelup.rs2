@@ -33,7 +33,7 @@ mes($message);
 mes("<db_getfield($unlock_row, levelup:level_prefix, 0)> <tostring($level)>.");
 ~relic_levelup_note; // relic hook
 ~relic_levels($stat); // relic hook
-~relic_hook(^relic_hook_level_up, 1); // relic hook
+if (~relic_first_level_of($stat) > 1) ~relic_hook(^relic_hook_level_up, 1); // relic hook
 // play the fireworks
 spotanim_pl(levelup_anim, 124, 0);
 // sound_synth(firework, 1, 0); Was an osrs addition apparently
