@@ -32,6 +32,7 @@ $x, $z = ~door_open($angle, loc_shape);
 loc_change(inviswall, 3);
 loc_add(movecoord($loc_coord, $x, 0, $z), loc_1532, modulo(add($angle, 1), 4), $shape, 3);
 p_teleport(movecoord(coord, 2, 0, -2));
+~relic_hook(^relic_hook_guild_door_ranging, 1); // relic hook
 
 [opnpc1,ranging_guild_doorman]
 ~chatplayer("<p,happy>Hello there.");

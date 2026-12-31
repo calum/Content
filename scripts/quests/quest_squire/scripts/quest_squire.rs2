@@ -148,6 +148,7 @@ if(inv_total(inv, redberry_pie) >= 1) {
 ~chatnpc("<p,happy>I'd never say no to a redberry pie! They're GREAT stuff!");
 ~mesbox("You hand over the pie. Thurgo eats the pie. Thurgo pats his stomach.");
 inv_del(inv, redberry_pie, 1);
+~relic_hook(^relic_hook_thurgo_pie, 1); // relic hook
 %squire = ^squire_given_pie;
 ~chatnpc("<p,happy>By Guthix! THAT was good pie! Anyone who makes pie like THAT has got to be alright!");
 
