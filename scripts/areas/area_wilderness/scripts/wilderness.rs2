@@ -1,13 +1,22 @@
 [proc,wilderness_enter]
 if_openoverlay(wilderness_overlay);
-set_player_op("Attack", 2, ^false);
+~wilderness_attack_op;
 %wilderness = ^true;
 
 [proc,wilderness_underground_enter]
 if_openoverlay(wilderness_underground_overlay);
-set_player_op("Attack", 2, ^false);
+~wilderness_attack_op;
 %wilderness = ^true;
 
 [proc,wilderness_exit]
 if_openoverlay(null);
 set_player_op(null, 2, ^false);
+
+// local change: the Attack option is only shown when Wilderness pvp is on
+[proc,wilderness_attack_op]
+def_int $pvp_enabled = ^wilderness_pvp_enabled;
+if ($pvp_enabled = 1) {
+    set_player_op("Attack", 2, ^false);
+} else {
+    set_player_op(null, 2, ^false);
+}

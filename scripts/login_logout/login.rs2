@@ -20,7 +20,7 @@ if (%tutorial >= ^tutorial_complete & runenergy >= 100) {
 }
 
 if(~wilderness_level(coord) > 0) {
-    set_player_op("Attack", 2, ^false);
+    ~wilderness_attack_op;
 
     if(coordz(coord) >= ^wilderness_starting_underground_z) {
         if_openoverlay(wilderness_underground_overlay);
