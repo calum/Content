@@ -347,7 +347,7 @@ if(inzone(0_36_150_50_56, 0_36_150_51_56, coord) = true) {
 
 // todo: recheck this one cause i'm guessing the delays shouldnt match osrs
 [oploc1,regicide_logbalance3_start]
-if(stat(agility) < 45) {
+if(~relic_t_agility < 45) { // relic hook
     mes("You need to be level 45 agility to cross this log."); // rs3
     return;
 }
@@ -369,7 +369,7 @@ sound_synth(log_balance, 2, 0);
 
 // https://www.youtube.com/watch?v=1QO8LtDwwMg&t=1462s works differently than osrs
 [label,regicide_logbalance](int $center_coord)
-if(stat(agility) < 45) {
+if(~relic_t_agility < 45) { // relic hook
     mes("You need to be level 45 agility to cross this log."); // rs3
     return;
 }
@@ -405,7 +405,7 @@ if(loc_type = regicide_cross_over2_tyras_camp) {
 }
 // wiki (incl rs3) says only 1 side has a check, but testing on rs3 both sides have the check
 // and you can get stuck
-if(stat(agility) < 56) {
+if(~relic_t_agility < 56) { // relic hook
     mes("You need to be level 56 agility to pass this.");
     return;
 }

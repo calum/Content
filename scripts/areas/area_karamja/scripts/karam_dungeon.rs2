@@ -167,7 +167,7 @@ if (stat_random(woodcutting, $tree_chance_low, $tree_chance_high) = true) {
 p_oploc(3);
 
 [oploc1,karam_dungeon_stone1]
-if(stat(agility) < 12) {
+if(~relic_t_agility < 12) { // relic hook
     ~mesbox("You need an Agility level of 12 to cross the rocks.");
     return;
 }
@@ -245,7 +245,7 @@ p_teleport(2_41_148_12_38);
 p_teleport(0_41_148_12_45);
 
 [oploc1,karam_dungeon_bamboo_logbalance1]
-if(stat(agility) < 30) {
+if(~relic_t_agility < 30) { // relic hook
     ~mesbox("You need an Agility level of 30 to cross the log.");
     return;
 }
@@ -287,7 +287,7 @@ def_int $dir = ^exact_north;
 def_coord $next_pipe = 0_42_148_10_26;
 def_coord $start = 0_42_148_10_20;
 if(coordz(coord) > coordz(loc_coord)) {
-    if(stat(agility) < 34) {
+    if(~relic_t_agility < 34) { // relic hook
         ~mesbox("You need an Agility level of 34 to squeeze through the pipe.");
         return;
     }
@@ -317,7 +317,7 @@ def_int $dir = ^exact_south;
 def_coord $next_pipe = 0_41_149_31_31;
 def_coord $start = 0_41_149_31_37;
 if(coordz(coord) <= coordz(loc_coord)) {
-    if(stat(agility) < 22) {
+    if(~relic_t_agility < 22) { // relic hook
         ~mesbox("You need an Agility level of 22 to squeeze through the pipe.");
         return;
     }

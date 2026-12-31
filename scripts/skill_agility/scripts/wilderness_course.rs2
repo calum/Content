@@ -1,5 +1,5 @@
 [oploc1,loc_2309]
-if(stat(agility) < 52) {
+if(~relic_t_agility < 52) { // relic hook
     ~mesbox("You need an Agility level of 52 to attempt balancing on the ridge.");
     return;
 }
@@ -50,7 +50,7 @@ if(coordz(coord) >= 3939) {
     mes("You can't enter the pipe from this side.");
     return;
 }
-if (stat(agility) < 49) {
+if (~relic_t_agility < 49) { // relic hook
     ~mesbox("You need an Agility level of 49 to squeeze through the pipe.");
     return;
 }

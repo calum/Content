@@ -122,7 +122,7 @@ if(%routequest < ^routequest_found_exit) {
 // around summer 2007:
 // https://youtu.be/9FWqA3_PG0c?t=195 - pre-ambush
 // https://youtu.be/9FWqA3_PG0c?t=241 - post-ambush
-if(stat(agility) < 25) {
+if(~relic_t_agility < 25) { // relic hook
     ~mesbox("You need an Agility level of 25 to squeeze through here."); // OSRS
     return;
 }

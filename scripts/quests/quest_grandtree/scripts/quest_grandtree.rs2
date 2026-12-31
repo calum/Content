@@ -22,7 +22,7 @@ if(%grandtree >= ^grandtree_found_prisoner & %grandtree <= ^grandtree_found_inva
 
 [oploc1,grandtree_climbtree]
 p_arrivedelay;
-if(stat(agility) < 25) {
+if(~relic_t_agility < 25) { // relic hook
     ~mesbox("You need at least 25 Agility to climb the tree.");
     return;
 }

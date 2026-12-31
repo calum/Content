@@ -4,7 +4,7 @@ if(%troll_quest < ^troll_started) {
     return;
 }
 // these all check both ways on every rock
-if(stat(agility) < 15) {
+if(~relic_t_agility < 15) { // relic hook
     mes("You need an Agility level of at least 15 to attempt this.");
     return;
 }
@@ -15,7 +15,7 @@ if(inv_total(worn, death_climbingboots) = 0 & coordz(coord) = 3611) {
 @rockslide_obstacle;
 
 [oploc1,troll_climbingrocks_top]
-if(stat(agility) < 15) {
+if(~relic_t_agility < 15) { // relic hook
     mes("You need an Agility level of at least 15 to attempt this.");
     return;
 }
@@ -43,7 +43,7 @@ stat_advance(agility, 10);
 anim(null, 0);
 
 [oploc1,troll_climbingrocks_bottom]
-if(stat(agility) < 15) {
+if(~relic_t_agility < 15) { // relic hook
     mes("You need an Agility level of at least 15 to attempt this.");
     return;
 }
@@ -137,7 +137,7 @@ p_teleport(0_45_57_13_23);
 [oploc1,troll_mountain_shortcut_climbingrocks2] @troll_mountain_shortcut;
 
 [label,troll_mountain_rockstop]
-if(stat(agility) < 15) {
+if(~relic_t_agility < 15) { // relic hook
     mes("You need an Agility level of at least 15 to attempt this.");
     return;
 }
@@ -161,7 +161,7 @@ p_delay(0);
 anim(null, 0);
 
 [label,troll_mountain_shortcut]
-if(stat(agility) < 15) {
+if(~relic_t_agility < 15) { // relic hook
     mes("You need an Agility level of at least 15 to attempt this.");
     return;
 }

@@ -1,5 +1,5 @@
 [oploc1,obstical_pipe4]
-if(stat(agility) < 49) {
+if(~relic_t_agility < 49) { // relic hook
     ~mesbox("You need 49 agility to squeeze through the pipe.");
     return;
 }
@@ -28,7 +28,7 @@ sound_synth(squeeze_in, 1, 0);
 stat_advance(agility, 75);
 
 [oploc1,balancing_ledge3]
-if(stat(agility) < 40) {
+if(~relic_t_agility < 40) { // relic hook
     ~mesbox("You need an Agility level of 40 to cross the ledge.");
     return;
 }
@@ -83,7 +83,7 @@ stat_advance(agility, 225);
 mes("You skillfully edge across the gap.");
 
 [oploc1,climbingcaverocks1]
-if(stat(agility) < 67) {
+if(~relic_t_agility < 67) { // relic hook
     ~mesbox("You need an Agility level of 67 to climb this pile of rubble.");
     return;
 }

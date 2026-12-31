@@ -324,7 +324,7 @@ if (%legendsquest >= ^legends_found_entrance) {
                                         "Crawl into hole?");
     if_close;
     if ($choice = 1) {
-        if (stat(agility) < 50) {
+        if (~relic_t_agility < 50) { // relic hook
             // https://www.youtube.com/watch?v=jjzZ2UIf5XA&t=2215s (video is 30x speed, check by frame)
             ~mesbox("You need an agility level of at least 50 to even attempt this feat.");
             return;
@@ -584,7 +584,7 @@ else {
 ~mesbox("It looks like this room was once sealed, but the top wall fell down.|If you're feeling particularly agile, you could try jumping over it.");
 
 [oploc2,crumbled_wall]
-if (stat(agility) < 50) {
+if (~relic_t_agility < 50) { // relic hook
     mes("You need an Agility level of 50 to jump this wall.");
     return;
 }

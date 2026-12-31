@@ -615,7 +615,7 @@ if (last_useitem = rope) {
 [label,digsite_winch_teleport]
 anim(human_pickuptable, 0);
 
-if (stat(agility) < 10) {
+if (~relic_t_agility < 10) { // relic hook
     mes("You try to climb down the rope...");
     mes("You need an Agility level of 10 to squeeze down the shaft.");
     return;
@@ -668,7 +668,7 @@ if (last_useitem = rope) {
 [label,digsite_private_winch_teleport]
 anim(human_pickuptable, 0);
 
-if (stat(agility) < 10) {
+if (~relic_t_agility < 10) { // relic hook
     mes("You try to climb down the rope...");
     mes("You need an Agility level of 10 to squeeze down the shaft.");
     return;

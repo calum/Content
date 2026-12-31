@@ -221,7 +221,7 @@ sound_synth(jump_no_land, 1, 0);
 stat_advance(agility, 180);
 
 [oploc1,agilityarena_handholds]
-if(stat(agility) < 20) {
+if(~relic_t_agility < 20) { // relic hook
     mes("You need an agility level of at least 20 to get past this obstacle!");
     return;
 }

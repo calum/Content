@@ -392,7 +392,7 @@ if(%zombiequeen = ^zombiequeen_lit_mound) {
 }
 if_close;
 p_delay(0); // 1t
-if(stat(agility) < 32) {
+if(~relic_t_agility < 32) { // relic hook
     mes("You need a level 32 agility to attempt this.");
     return;
 }
@@ -529,7 +529,7 @@ if(coordx(coord) = coordx(loc_coord)) {
     return;
 }
 if(coordx(coord) > coordx(loc_coord)) {
-    if(stat(agility) < 15) { // req is only checked on one side
+    if(~relic_t_agility < 15) { // req is only checked on one side (relic hook)
         mes("You need an Agility level of at least 15 to climb these rocks.");
         return;
     }
@@ -621,7 +621,7 @@ if(testbit(%zq_map_mechanisms, ^zq_read_tattered_scroll) = ^true) {
     ~mesbox("You investigate the rocks and find a dank, narrow crawl-way. Do you want to crawl into this dank, dark, narrow, possibly dangerous hole?");
     switch_int(~p_choice2_header("Yes Please, I can think of nothing nicer!", 1, "No way could you get me to go in there!", 2, "Crawl into hole?")) {
         case 1 :
-            if(stat(agility) < 32) {
+            if(~relic_t_agility < 32) { // relic hook
                 mes("You need an Agility level of at least 32 to squeeze in there.");
                 return;
             }

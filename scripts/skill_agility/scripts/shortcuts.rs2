@@ -7,14 +7,14 @@ if(coordx(coord) > coordx(loc_coord)) {
     mes("You cannot climb the wall from this side.");
     return;
 }
-if(stat(agility) < 5) {
+if(~relic_t_agility < 5) { // relic hook
     mes("You need an Agility level of 5 to climb this.");
     return;
 }
 @climb_barbarian_crumblingwall;
 
 [oploc1,watchshortcut]
-if(stat(agility) < 5) {
+if(~relic_t_agility < 5) { // relic hook
     ~mesbox("You need an Agility level of 5 to climb the wall.");
     return;
 }
@@ -24,7 +24,7 @@ sound_synth(climb_wall, 1, 0);
 mes("You climb over the wall.");
 
 [oploc1,mine_log_balance1]
-if(stat(agility) < 20) {
+if(~relic_t_agility < 20) { // relic hook
     ~mesbox("You need an Agility level of 20 to balance on this log.");
     return;
 }
@@ -118,7 +118,7 @@ if($dist > 3) {
     mes("You cannot do that from here.");
     return;
 }
-if(loc_type ! tree_ropeswing2 & stat(agility) < 10) { 
+if(loc_type ! tree_ropeswing2 & ~relic_t_agility < 10) {  // relic hook
     // dont check the inner brimhaven or ogre island swing to prevent getting softlocked
     mes("You need an agility level of 10 to attempt to swing on this vine.");
     return;
@@ -150,7 +150,7 @@ sound_synth(swing_across, 1, 0);
 stat_advance(agility, 30);
 
 [oploc1,_monkeybars]
-if(stat(agility) < loc_param(agil_level_req) & coordz(loc_coord) ! 9489 & coordz(loc_coord) ! 9969) {
+if(~relic_t_agility < loc_param(agil_level_req) & coordz(loc_coord) ! 9489 & coordz(loc_coord) ! 9969) { // relic hook
     ~mesbox("You need an Agility level of <tostring(loc_param(agil_level_req))> to swing across the bars.");
     return;
 }

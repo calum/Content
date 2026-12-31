@@ -1,5 +1,5 @@
 [oploc1,loc_2299]
-if(stat(agility) < 18) {
+if(~relic_t_agility < 18) { // relic hook
     ~mesbox("You need an Agility level of 18 to climb this wall.");
     return;
 }
@@ -390,7 +390,7 @@ switch_int(random(8)) {
 }
 
 [oploc1,tanothjump1]
-if(stat(agility) < 25) {
+if(~relic_t_agility < 25) { // relic hook
     mes("You need an Agility level of 25 to attempt this jump."); // OSRS
     return;
 }

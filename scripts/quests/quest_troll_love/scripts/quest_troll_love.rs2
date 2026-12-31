@@ -1,5 +1,5 @@
 [oploc1,trollromance_piste_walk_barrier_down]
-if (stat(agility) < 28) {
+if (~relic_t_agility < 28) { // relic hook
     mes("You need an agility level of at least 28!");
     return;
 }
