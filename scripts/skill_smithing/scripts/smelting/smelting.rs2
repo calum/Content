@@ -274,3 +274,4 @@ mes(struct_param($struct, productmessage));
 inv_add(inv, $bar, 1);
 // add exp
 stat_advance(smithing, $xp);
+~relic_forge_echo($bar, 1, $xp); // relic hook

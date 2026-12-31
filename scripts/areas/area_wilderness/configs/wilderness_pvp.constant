@@ -1,0 +1,3 @@
+// Local switch: 0 = players cannot attack each other in the Wilderness and get no Attack option there, 1 = upstream behaviour.
+// Duel Arena and Castle Wars do not use it.
+^wilderness_pvp_enabled = 0
