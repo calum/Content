@@ -170,6 +170,7 @@ if ($coins < $cost) {
 }
 def_int $hides_to_be_tanned = min(divide($coins, $cost), $total_hides);
 ~tan_leather(cow_hide, hard_leather, $cost, $hides_to_be_tanned);
+if (%temp ! ^true) { ~relic_hook(^relic_hook_tan_hide_al_kharid, 1); } // relic hook
 if ($hides_to_be_tanned = 1) {
     mes("The tanner tans your cowhide."); // osrs
 } else {
