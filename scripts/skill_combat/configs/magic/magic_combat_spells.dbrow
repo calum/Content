@@ -16,6 +16,7 @@ data=spotanim_target,windstrike_impact,124
 data=sound_success,wind_strike_all
 data=sound_fail,wind_strike_fail
 data=continue_by_autocast,true
+data=element,^mastery_element_air
 
 [magic_spell_water_strike]
 table=magic_spell_table
@@ -35,6 +36,7 @@ data=spotanim_target,waterstrike_impact,124
 data=sound_success,water_strike_all
 data=sound_fail,water_strike_fail
 data=continue_by_autocast,true
+data=element,^mastery_element_water
 
 [magic_spell_earth_strike]
 table=magic_spell_table
@@ -54,6 +56,7 @@ data=spotanim_target,earthstrike_impact,124
 data=sound_success,earth_strike_all
 data=sound_fail,earth_strike_fail
 data=continue_by_autocast,true
+data=element,^mastery_element_earth
 
 [magic_spell_fire_strike]
 table=magic_spell_table
@@ -73,6 +76,7 @@ data=spotanim_target,firestrike_impact,124
 data=sound_success,fire_strike_all
 data=sound_fail,fire_strike_fail
 data=continue_by_autocast,true
+data=element,^mastery_element_fire
 
 [magic_spell_wind_bolt]
 table=magic_spell_table
@@ -92,6 +96,7 @@ data=spotanim_target,windbolt_impact,124
 data=sound_success,wind_bolt_all
 data=sound_fail,wind_bolt_fail
 data=continue_by_autocast,true
+data=element,^mastery_element_air
 
 [magic_spell_water_bolt]
 table=magic_spell_table
@@ -111,6 +116,7 @@ data=spotanim_target,waterbolt_impact,124
 data=sound_success,water_bolt_all
 data=sound_fail,water_bolt_fail
 data=continue_by_autocast,true
+data=element,^mastery_element_water
 
 [magic_spell_earth_bolt]
 table=magic_spell_table
@@ -130,6 +136,7 @@ data=spotanim_target,earthbolt_impact,124
 data=sound_success,earth_bolt_all
 data=sound_fail,earth_bolt_fail
 data=continue_by_autocast,true
+data=element,^mastery_element_earth
 
 [magic_spell_fire_bolt]
 table=magic_spell_table
@@ -149,6 +156,7 @@ data=spotanim_target,firebolt_impact,124
 data=sound_success,fire_bolt_all
 data=sound_fail,fire_bolt_fail
 data=continue_by_autocast,true
+data=element,^mastery_element_fire
 
 [magic_spell_wind_blast]
 table=magic_spell_table
@@ -168,6 +176,7 @@ data=spotanim_target,windblast_impact,124
 data=sound_success,wind_blast_all
 data=sound_fail,wind_blast_fail
 data=continue_by_autocast,true
+data=element,^mastery_element_air
 
 [magic_spell_water_blast]
 table=magic_spell_table
@@ -187,6 +196,7 @@ data=spotanim_target,waterblast_impact,124
 data=sound_success,water_blast_all
 data=sound_fail,water_blast_fail
 data=continue_by_autocast,true
+data=element,^mastery_element_water
 
 [magic_spell_earth_blast]
 table=magic_spell_table
@@ -206,6 +216,7 @@ data=spotanim_target,earthblast_impact,124
 data=sound_success,earth_blast_all
 data=sound_fail,earth_blast_fail
 data=continue_by_autocast,true
+data=element,^mastery_element_earth
 
 [magic_spell_fire_blast]
 table=magic_spell_table
@@ -225,6 +236,7 @@ data=spotanim_target,fireblast_impact,124
 data=sound_success,fire_blast_all
 data=sound_fail,fire_blast_fail
 data=continue_by_autocast,true
+data=element,^mastery_element_fire
 
 [magic_spell_wind_wave]
 table=magic_spell_table
@@ -244,6 +256,7 @@ data=spotanim_target,windwave_impact,124
 data=sound_success,wind_wave_all
 data=sound_fail,wind_wave_fail
 data=continue_by_autocast,true
+data=element,^mastery_element_air
 
 [magic_spell_water_wave]
 table=magic_spell_table
@@ -263,6 +276,7 @@ data=spotanim_target,waterwave_impact,124
 data=sound_success,water_wave_all
 data=sound_fail,water_wave_fail
 data=continue_by_autocast,true
+data=element,^mastery_element_water
 
 [magic_spell_earth_wave]
 table=magic_spell_table
@@ -282,6 +296,7 @@ data=spotanim_target,earthwave_impact,124
 data=sound_success,earth_wave_all
 data=sound_fail,earth_wave_fail
 data=continue_by_autocast,true
+data=element,^mastery_element_earth
 
 [magic_spell_fire_wave]
 table=magic_spell_table
@@ -301,6 +316,7 @@ data=spotanim_target,firewave_impact,124
 data=sound_success,fire_wave_all
 data=sound_fail,fire_wave_fail
 data=continue_by_autocast,true
+data=element,^mastery_element_fire
 
 [magic_spell_bind]
 table=magic_spell_table
