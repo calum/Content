@@ -44,7 +44,7 @@ p_oploc(3);
 [label,try_build_temple]
 
 %action_delay = calc(map_clock + 4);
-~relic_hook_value(^relic_hook_mortton_sanctity, %temple_sanctity); // relic hook
+~relic_hook_value(^relic_hook_mortton_sanctity, divide(%temple_sanctity, 30)); // relic hook
 
 // flamtaer hammer gives +40 invisible boost:
 // https://x.com/JagexAsh/status/1297181159726735360
@@ -119,6 +119,7 @@ if(%current_temple_build < 17000) {
 if(%temple_sanctity_p < 100) {
     %temple_sanctity = add(%temple_sanctity,$resource_amount);
 }
+~relic_hook_value(^relic_hook_mortton_sanctity, divide(%temple_sanctity, 30)); // relic hook
 
 //1 exp per 2 resources spent
 // xp given is always integer. I tested on rs3, which will show decimals in xp drops
