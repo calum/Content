@@ -14,6 +14,7 @@ def_obj $last_item = inv_getobj(inv, $slot);
 inv_delslot(inv, $slot);
 stat_advance(prayer, oc_param($last_item, bone_exp));
 mes("You bury the bones.");
+~relic_task_bury($last_item); // relic hook
 
 if (afk_event = ^true) {
     @macro_event_prayer;

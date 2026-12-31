@@ -54,6 +54,7 @@ if ($rand < 3) {
     ~objbox(uncut_opal, "You find a gem within the mud!", 250, 0, divide(^objbox_height, 2));
 } else if ($rand < 9) {
     inv_add(inv, uncut_jade, 1);
+    ~relic_hook(^relic_hook_pan_uncut_jade, 1); // relic hook
     ~objbox(uncut_jade, "You find a gem within the mud!", 250, 0, divide(^objbox_height, 2));
 } else if ($rand < 12) {
     inv_add(inv, oystershell, 1);

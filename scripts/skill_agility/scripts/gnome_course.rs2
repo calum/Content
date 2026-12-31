@@ -105,6 +105,7 @@ if(calc(%gnome_course_progress + 1) >= $completed) {
     %gnome_course_progress = $completed;
 }
 if(%gnome_course_progress = 7) {
+    ~relic_task_lap(^relic_lap_gnome); // relic hook
     stat_advance(agility, 390);
     %gnome_course_progress = 0;
 }

@@ -16,4 +16,5 @@ if (stat(prayer) >= stat_base(prayer)) {
     sound_synth(prayer_recharge, 1, 0);
 }
 anim(human_pray, 0);
+~relic_prayed($amount); // relic hook
 stat_add(prayer, calc($amount - stat(prayer)), 0);

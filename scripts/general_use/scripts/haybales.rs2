@@ -23,6 +23,7 @@ if ($rand < 2) {
     ~chatplayer("<p,angry>Ow! There's something sharp in there!");
 } else if ($rand < 12) {
     inv_add(inv, needle, 1);
+    ~relic_hook(^relic_hook_haystack_needle, 1); // relic hook
     ~chatplayer("<p,happy>Wow! A needle!|Now what are the chances of finding that?");
 } else {
     mes("You find nothing of interest.");

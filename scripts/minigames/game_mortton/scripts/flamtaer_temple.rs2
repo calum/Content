@@ -44,6 +44,7 @@ p_oploc(3);
 [label,try_build_temple]
 
 %action_delay = calc(map_clock + 4);
+~relic_hook_value(^relic_hook_mortton_sanctity, %temple_sanctity); // relic hook
 
 // flamtaer hammer gives +40 invisible boost:
 // https://x.com/JagexAsh/status/1297181159726735360

@@ -72,6 +72,7 @@ loc_change(dungeon_tree_open, 2);
 p_delay(0);
 %karam_dungeon_varbit = ^false;
 p_teleport(0_42_149_25_28);
+~relic_hook(^relic_hook_enter_brimhaven_dungeon, 1); // relic hook
 
 [oploc1,karam_dungeon_exit]
 p_teleport(0_42_49_57_16);

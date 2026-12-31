@@ -14,6 +14,7 @@ p_delay(0);
 // Temp note: dur updated
 loc_add(loc_coord, muddy_chestopen, loc_angle, loc_shape, 2);
 inv_del(inv, muddy_key, 1);
+~relic_hook(^relic_hook_muddy_chest, 1); // relic hook
 inv_add(inv, mithril_bar, 1);
 inv_add(inv, lawrune, 2);
 inv_add(inv, anchovie_pizza, 1);

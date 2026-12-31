@@ -6,6 +6,7 @@ if(%runemysteries < ^runemysteries_complete) {
 }
 if_close;
 %exit_essence_mine_coord = $tele_back_coord;
+~relic_hook(^relic_hook_enter_essence_mine, 1); // relic hook
 // this is lowercase
 npc_say("Senventior disthine molenko!");
 if ($tele_back_coord ! ^essence_mine_to_brimstail) { // brimstall anim buggy, need gnome equivalent (or no anim like OSRS)

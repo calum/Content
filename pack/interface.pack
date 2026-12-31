@@ -12178,3 +12178,8 @@
 12177=regroup_menu:row_29
 12178=options:keybinds
 12179=options_ld:keybinds
+12180=relic_taskmenu:filter
+12181=relic_taskmenu:prev
+12182=relic_taskmenu:page
+12183=relic_taskmenu:next
+12184=relic_taskmenu:pact

@@ -88,6 +88,7 @@ if ($staff_rune = $rune3 | $staff_rune2 = $rune3) {
 return($rune1, ~relic_rune_count($rune_count1), $rune2, ~relic_rune_count($rune_count2), $rune3, ~relic_rune_count($rune_count3)); // relic hook
 
 [proc,delete_spell_runes](dbrow $spell_data)
+~relic_task_cast($spell_data); // relic hook
 if (~relic_free_cast = ^true) { // relic hook
     return;
 }

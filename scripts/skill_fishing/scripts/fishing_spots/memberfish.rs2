@@ -192,6 +192,7 @@ if (stat_random(fishing, 3, 7) = true) {
 // casket
 if (stat_random(fishing, 1, 2) = true) {
     inv_add(inv, casket, 1);
+    ~relic_task_obj(casket, 1); // relic hook
     mes("You catch a casket.");
     stat_advance(fishing, 100);
 }

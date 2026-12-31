@@ -60,6 +60,7 @@ if($total = 0 | inv_itemspace(partyroom_tempinv, $obj, $total, inv_size(partyroo
     return;
 }
 inv_moveitem(inv, partyroom_tempinv, $obj, $total);
+~relic_hook(^relic_hook_partyroom_deposit, 1); // relic hook
 
 [if_button,party_drop_chest:com_89]
 def_int $i = 0;

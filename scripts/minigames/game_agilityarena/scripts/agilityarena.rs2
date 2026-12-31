@@ -80,6 +80,7 @@ if(testbit(%agilityarena_varbit, ^agilityarena_first_pillar_tagged) = ^true) {
 }
 ~music_jingle("agility complete");
 inv_add(inv, agilityarena_ticket, 1);
+~relic_hook(^relic_hook_agility_arena_ticket, 1); // relic hook
 mes("You have received an Agility Arena Ticket!");
 ~objbox(agilityarena_ticket, "You have received an Agility Arena Ticket!", 250, 0, 0);
 

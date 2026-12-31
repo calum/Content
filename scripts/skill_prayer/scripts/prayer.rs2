@@ -35,6 +35,7 @@ if (gettimer(prayer_drain) < 1) {
 %prayer_drain_effect = add(max(%prayer_drain_effect, 0), enum(int, int, prayer_drain_effects, db_getfield($data, prayers:prayer, 0)));
 ~ma_prayer_hook(db_getfield($data, prayers:prayer, 0)); // mad angel hook (mods/madangel)
 
+~relic_prayer_on(db_getfield($data, prayers:prayer, 0)); // relic hook
 ~player_combat_stat; // THIS IS VERY IMPORTANT
 
 [proc,prayer_deactivate](int $prayer)

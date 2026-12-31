@@ -70,6 +70,7 @@ return(false);
 if(oc_category(last_useitem) = cat | oc_category(last_useitem) = overgrown) {
     inv_del(inv, last_useitem, 1);
     inv_add(inv, deathrune, 100);
+    ~relic_hook(^relic_hook_cat_for_runes, 1); // relic hook
     ~objbox(deathrune, "You hand over the cat.|You are given 100 Death Runes.", 250, 0, 0);
     ~chatnpc("<p,happy>Great, thanks for that!");
     ~chatplayer("<p,happy>That's ok, take care.");

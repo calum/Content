@@ -9,6 +9,7 @@ if ($is_inside = false) {
         return;
     }
 }
+if ($is_inside = false) { ~relic_hook(^relic_hook_guild_door_fishing, 1); } // relic hook
 ~open_and_close_door(loc_param(next_loc_stage), $is_inside, false);
 
 [opnpc1,master_fisher]

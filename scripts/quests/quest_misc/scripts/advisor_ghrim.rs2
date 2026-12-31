@@ -245,6 +245,7 @@ if (%misc_restotal > 0) {
 @misc_open_manage_misc_interface;
 
 [label,misc_resource_collected_yes]
+if (%misc_approval >= 127) { ~relic_hook(^relic_hook_misc_collect_full_approval, 1); } // relic hook
 ~chatplayer("<p,neutral>Yes, please.");
 // Calculate if there is enough space in the bank when this has a UI to transfer to.
 // https://www.youtube.com/watch?v=QU6vixKduHo // May 28, 2012 If there ISNT ENOUGH SPACE

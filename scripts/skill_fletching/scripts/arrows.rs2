@@ -45,6 +45,7 @@ if ($arrow_count > 1) {
 }
 stat_advance(fletching, multiply($arrow_count, 10));
 inv_add(inv, headless_arrow, $arrow_count);
+~relic_task_obj(headless_arrow, $arrow_count); // relic hook
 ~relic_fletch_echo(headless_arrow, $arrow_count, multiply($arrow_count, 10)); // relic hook
 
 
@@ -85,4 +86,5 @@ if ($arrows_count > 1) {
 }
 stat_advance(fletching, multiply($arrows_count, db_getfield($data, fletching_table:experience, 0)));
 inv_add(inv, $product, $arrows_count);
+~relic_task_obj($product, $arrows_count); // relic hook
 ~relic_fletch_echo($product, $arrows_count, multiply($arrows_count, db_getfield($data, fletching_table:experience, 0))); // relic hook

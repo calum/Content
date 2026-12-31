@@ -1,4 +1,5 @@
 [opnpc1,hans]
+~relic_hook(^relic_hook_talk_hans, 1); // relic hook
 // Treasure Trail
 if(map_members = ^true) {
     if(inv_total(inv, trail_clue_hard_riddle012) > 0) {

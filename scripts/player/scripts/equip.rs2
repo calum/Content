@@ -64,6 +64,7 @@ if (p_finduid(uid) = true) {
     }
 
     ~update_all($previous);
+    ~relic_equipped($obj); // relic hook
 }
 
 [proc,unequip](int $slot)

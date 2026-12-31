@@ -151,6 +151,7 @@ sound_synth(pick, 1, 0);
 npc_del;
 
 [opnpc3,_petcat]
+~relic_hook(^relic_hook_stroke_cat, 1); // relic hook
 if (%npc_attacking_uid ! uid | %follower_uid ! npc_uid) {
     mes("This is not your cat.");
     return;

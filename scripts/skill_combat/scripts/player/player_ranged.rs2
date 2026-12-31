@@ -30,6 +30,7 @@ if ($ammo = null) {
     return;
 }
 
+if ($ammo = iron_arrow) { ~relic_hook(^relic_hook_fire_ammo_iron_arrow, 1); } // relic hook
 // check hit, give combat xp
 def_int $damage = 0;
 if (~player_npc_hit_roll(%damagetype) = true) {

@@ -17,4 +17,5 @@ switch_obj(last_useitem) {
 [label,milk_cow]
 inv_del(inv, bucket_empty, 1);
 inv_add(inv, bucket_milk, 1);
+~relic_hook(^relic_hook_milk_cow, 1); // relic hook
 mes("You milk the cow."); // osrs and rsc

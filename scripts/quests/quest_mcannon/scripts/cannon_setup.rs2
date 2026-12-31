@@ -9,6 +9,7 @@ if (loc_find(%ownedmcannon, dwarf_multicannon1) = false) {
 }
 
 [label,cannon_ready_start]
+~relic_hook(^relic_hook_cannon_setup, 1); // relic hook
 settimer(cannon_decay, 5); // OSRS: Checks every 5 ticks if the cannon still exists. THIS DOESNT SET AGAIN ON LOGIN!
 
 [proc,cannon_belongs_to_player]()(boolean)

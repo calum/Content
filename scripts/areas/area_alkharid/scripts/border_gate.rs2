@@ -93,6 +93,7 @@ p_delay(0);
 // plays the gates synth when opening
 // does magic
 [label,enter_through_border_gate_toll](boolean $west, coord $loc_coord)
+~relic_hook(^relic_hook_alkharid_gate, 1); // relic hook
 def_coord $destination;
 if ($west = true) {
     $destination = movecoord(coord, 1, 0, 0);

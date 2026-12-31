@@ -4,6 +4,7 @@ sound_synth(climb_wall, 0, 40);
 ~agility_exactmove(human_walk_crumbledwall, 20, 2, coord, ~movecoord_indirection(coord, $direction, 2), 30, 100, $direction, true);
 
 [oploc1,hauntedmine_secondary_entrance]
+~relic_hook(^relic_hook_enter_haunted_mine, 1); // relic hook
 ~crawl_through(0_53_150_44_37);
 if (%hauntedmine >= ^hauntedmine_started & %hauntedmine < ^hauntedmine_secondary_entrance) %hauntedmine = ^hauntedmine_secondary_entrance;
 

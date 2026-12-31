@@ -2,6 +2,7 @@
 [oploc1,haunteddoorr] @open_manor_entrance(^right);
 
 [label,open_manor_entrance](int $side)
+if (coordz(coord) < coordz(loc_coord)) { ~relic_hook(^relic_hook_enter_draynor_manor, 1); } // relic hook
 if(coordz(coord) > coordz(loc_coord)) {
     mes("The doors won't open.");
     return;

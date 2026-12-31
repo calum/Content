@@ -20,6 +20,7 @@ if(inv_freespace(inv) = 0) {
 } else {
     ~pickup_loc_floor(loc_coord, grain, 20, true);
     mes("You pick some grain.");
+    if (~relic_in_catherby = true) { ~relic_hook(^relic_hook_pick_in_area_wheat_catherby, 1); } // relic hook
     if (inzone(^miscellania_lower_bound, ^miscellania_upper_bound, coord) = true) {
         if(npc_find(coord, misc_farmer, 15, 0) = true) {
             ~chatnpc("<p,angry>Oi! Leave my wheat alone!");
@@ -49,6 +50,7 @@ if(inv_freespace(inv) = 0) {
 } else {
     ~pickup_loc_floor(loc_coord, cabbage, 70, false);
     mes("You pick a cabbage.");
+    if (~relic_in_varrock = true) { ~relic_hook(^relic_hook_pick_in_area_cabbage_varrock, 1); } // relic hook
 }
 
 // Pickable flax
@@ -66,6 +68,7 @@ if(inv_freespace(inv) = 0) {
     p_delay(0);
     sound_synth(pick, 1, 0);
     mes("You pick some flax.");
+    ~relic_hook(^relic_hook_pick_flax, 1); // relic hook
     inv_add(inv, flax, 1);
 
     if (random(16) < 3) {

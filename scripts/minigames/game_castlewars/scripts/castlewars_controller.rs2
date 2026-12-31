@@ -163,6 +163,7 @@ if ($winner = ^castlewars_team_guthix) {
     ~objbox(castlewars_ticket, "It was a draw!|You captured the enemy's standard <tostring($caps)> times.|Enemies killed: <tostring($kills)>.", 250, 0, divide(^objbox_height, 2));
 } else if ($winner = $team) {
     inv_add(inv, castlewars_ticket, 2);
+    ~relic_hook(^relic_hook_castlewars_win, 1); // relic hook
     ~objbox(castlewars_ticket, "You won!|You captured the enemy's standard <tostring($caps)> times.|Enemies killed: <tostring($kills)>.", 250, 0, divide(^objbox_height, 2));
 } else {
     // no tickets https://oldschool.runescape.wiki/w/Update:Architectural_Alliance

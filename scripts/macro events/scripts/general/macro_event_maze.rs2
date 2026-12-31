@@ -70,6 +70,7 @@ if ($should_open = true) {
 }
 
 [oploc1,macro_maze_complete] // Maze finish statue
+~relic_hook(^relic_hook_random_event_maze, 1); // relic hook
 if_close;
 ~end_macro_maze;
 

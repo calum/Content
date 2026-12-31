@@ -92,6 +92,7 @@ def_boolean $entering = ~check_axis(coord, loc_coord, loc_angle);
 if($entering = false) {
     if(inv_total(worn, dramen_staff) > 0 & map_members = ^true) {
         mes("The world starts to shimmer..."); // not sure what seq/spotanim would've been played here, just going to assume it was like a normal tele
+        ~relic_hook(^relic_hook_enter_zanaris, 1); // relic hook
         if(%zanaris = ^zanaris_staff_made) {
             queue(zanaris_quest_complete, 0, 0);
         }

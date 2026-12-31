@@ -3,6 +3,7 @@
 def_int $experience = oc_param($identified_herb, identified_herb_exp);
 def_string $message = oc_param($identified_herb, identified_herb_message);
 inv_setslot(inv, $slot, $identified_herb, 1);
+~relic_task_obj($identified_herb, 1); // relic hook
 mes($message); // https://youtu.be/RVnSlXYGPe0?t=72
 stat_advance(herblore, $experience);
 
@@ -13,7 +14,7 @@ if (~relic_keeps_secondary($ingredient, $solvent) = 0) { // relic hook
 }
 inv_del(inv, $solvent, 1);
 // There is always a guaranteed slot available.
-~relic_task_obj($mixture); // relic hook
+~relic_task_obj($mixture, 1); // relic hook
 inv_add(inv, $mixture, 1);
 
 if($mixture = mort_serum3 & %morttonquest = ^mortton_read_diary) {

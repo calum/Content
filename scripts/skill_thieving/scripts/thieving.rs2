@@ -23,6 +23,7 @@ stat_advance(thieving, $experience);
 sound_synth(pick, 1, 0);
 mes("You pick the <$pocket>.");
 ~relic_task_pickpocket; // relic hook
+if ((npc_type = guard1 | npc_type = guard2) & ~relic_in_varrock = true) { ~relic_hook(^relic_hook_pickpocket_in_area_guard_varrock, 1); } // relic hook
 ~relic_pickpocket_again; // relic hook
 
 [proc,check_if_success_pick_pocket](dbrow $data)(boolean)
@@ -221,6 +222,7 @@ while ($count >= 0) {
             sound_synth(pick, 1, 0);
         }
         inv_add(inv, $reward, $reward_count);
+        ~relic_stolen($reward); // relic hook
         mes("You steal <$reward_message>.");
         return;
     }

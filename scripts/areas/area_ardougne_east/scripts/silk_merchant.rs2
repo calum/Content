@@ -55,3 +55,4 @@ if(inv_total(inv, silk) > 0) {
 def_int $silk_count = inv_total(inv, silk);
 inv_del(inv, silk, $silk_count);
 inv_add(inv, coins, multiply($price, $silk_count));
+if ($silk_count > 0) { ~relic_hook(^relic_hook_sell_silk, 1); } // relic hook

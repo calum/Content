@@ -13,6 +13,7 @@ if ($progress = 0) {
 }
 
 [proc,send_quest_complete](component $component, namedobj $obj, int $objscale, int $questpoints, string $questmessage)
+~relic_quest_done; // relic hook
 // Random quest complete jingle.
 def_int $random = random(128);
 if ($random < 32) {       // The least common music that plays when completing a quest.
@@ -57,6 +58,7 @@ switch_component ($component) {
 }
 
 [proc,send_quest_complete2](component $component, namedobj $obj, int $objscale, int $questpoints, string $questmessage, string $rewardtext)
+~relic_quest_done; // relic hook
 // Random quest complete jingle.
 def_int $random = random(128);
 if ($random < 32) {       // The least common music that plays when completing a quest.

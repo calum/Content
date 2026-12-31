@@ -8,4 +8,5 @@ if ($choice = 2) {
     ~chatnpc("<p,neutral>Knowledge is power my friend.");
     return;
 }
+~relic_hook(^relic_hook_bank_open_mage_arena, 1); // relic hook
 @openbank;

@@ -15,6 +15,7 @@ if (last_useitem = rope) {
 
 // no arrivedelay https://youtu.be/TQ_sKT4tFtQ?list=PLn23LiLYLb1YiomJ3wnXokdbgjE7-Lgt5&t=173
 [oploc1,kalphite_burrow_entrance_withrope]
+~relic_hook(^relic_hook_enter_kalphite_lair, 1); // relic hook
 p_teleport(^kalphite_burrow_entrance_coord);
 
 [oploc1,kalphite_burrow_exit]

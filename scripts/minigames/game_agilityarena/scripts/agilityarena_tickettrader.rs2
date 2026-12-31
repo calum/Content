@@ -65,6 +65,7 @@ if(inv_total(inv, agilityarena_ticket) < $cost) {
 }
 inv_del(inv, agilityarena_ticket, $cost);
 stat_advance(agility, $xp);
+~relic_tickets_traded($cost); // relic hook
 mes("You have been granted some Agility experience!");
 
 [label,agilityarena_buy_item](int $cost, namedobj $item)
@@ -74,3 +75,5 @@ if(inv_total(inv, agilityarena_ticket) < $cost) {
 }
 inv_del(inv, agilityarena_ticket, $cost);
 inv_add(inv, $item, 1);
+~relic_tickets_traded($cost); // relic hook
+if ($item = unidentified_snapdragon) { ~relic_hook(^relic_hook_agility_shop_snapdragon, 1); } // relic hook

@@ -61,6 +61,7 @@ if (inv_total(inv, pot_empty) < 1) {
 } else {
     inv_del(inv, pot_empty, 1);
     inv_add(inv, pot_flour, 1);
+    ~relic_hook(^relic_hook_mill_flour, 1); // relic hook
 
     if (%flour > 1) {
         %flour = sub(%flour, 1);

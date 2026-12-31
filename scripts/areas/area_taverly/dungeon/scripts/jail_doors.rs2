@@ -8,6 +8,7 @@ if(last_useitem = jail_key) {
 [oploc1,deepdungeondoor] @unlock_taverley_jaildoor(false);
 [oplocu,deepdungeondoor]
 if(last_useitem = dusty_key) {
+    ~relic_hook(^relic_hook_dusty_key_gate, 1); // relic hook
     @unlock_taverley_jaildoor(true);
 } 
 ~displaymessage(^dm_default);

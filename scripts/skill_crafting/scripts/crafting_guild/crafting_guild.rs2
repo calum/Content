@@ -11,6 +11,7 @@ if (~check_axis(coord, loc_coord, loc_angle) = true) {
         }
         return;
     }
+    ~relic_hook(^relic_hook_guild_door_crafting, 1); // relic hook
     ~open_and_close_door(loc_param(next_loc_stage), true, false);
     ~chatnpc_specific(nc_name(master_crafter), master_crafter, "<p,neutral>Welcome to the Guild of Master Craftsmen.");
 } else {

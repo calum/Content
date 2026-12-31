@@ -51,10 +51,12 @@ if (%action_delay = calc(map_clock + 3)) {
 } else if (%action_delay = map_clock) {
     if (stat_random(fishing, 100, 250) = true) {
         inv_add(inv, tbwt_raw_karambwanji, 1);
+        ~relic_task_obj(tbwt_raw_karambwanji, 1); // relic hook
         stat_advance(fishing, 50);
         mes("You catch a Karambwanji.");
     } else if (stat_random(fishing, 48, 256) = true) {
         inv_add(inv, raw_shrimp, 1);
+        ~relic_task_obj(raw_shrimp, 1); // relic hook
         stat_advance(fishing, 100);
         mes("You catch some shrimp.");
     }
@@ -86,10 +88,12 @@ if (%action_delay < map_clock) {
     anim(human_smallnet, 0);
     if (stat_random(fishing, 100, 250) = true) {
         inv_add(inv, tbwt_raw_karambwanji, 1);
+        ~relic_task_obj(tbwt_raw_karambwanji, 1); // relic hook
         stat_advance(fishing, 50);
         mes("You catch a Karambwanji.");
     } else if (stat_random(fishing, 48, 256) = true) {
         inv_add(inv, raw_shrimp, 1);
+        ~relic_task_obj(raw_shrimp, 1); // relic hook
         stat_advance(fishing, 100);
         mes("You catch some shrimp.");
     }
@@ -125,6 +129,7 @@ if (stat_random(fishing, 5, 160) = true) {
     inv_del(inv, tbwt_karambwan_vessel_loaded_with_karambwanji, 1);
     inv_add(inv, tbwt_karambwan_vessel, 1);
     inv_add(inv, tbwt_raw_karambwan, 1);
+    ~relic_task_obj(tbwt_raw_karambwan, 1); // relic hook
     stat_advance(fishing, 1050);
     mes("You catch a Karambwan!");
 } else {

@@ -5,6 +5,7 @@
 def_int $option = ~p_choice3("Give me a quest!", 1, "Have you anything to sell?", 2, "Can you repair my items for me?", 3);
 if($option = 1) {
     ~chatplayer("<p,happy>Give me a quest!");
+    ~relic_hook(^relic_hook_bob_quest, 1); // relic hook
     ~chatnpc("<p,angry>Get yer own!");
 } else if($option = 2) {
     ~chatplayer("<p,quiz>Have you anything to sell?");

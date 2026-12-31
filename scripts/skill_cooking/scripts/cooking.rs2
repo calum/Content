@@ -174,6 +174,7 @@ inv_del(inv, $uncooked_item, 1);
 
 if ($passes_roll = true) {
     ~relic_gathered($cooked_item, 0); // relic hook
+    ~relic_cooked; // relic hook
     if (compare($succesmessage, "0") ! 0) {
         mes($succesmessage);
     }
@@ -187,6 +188,7 @@ if ($passes_roll = true) {
     }
 } else {
     inv_add(inv, $burnt_item, 1);
+    ~relic_hook(^relic_hook_burn_food, 1); // relic hook
     mes($burnmessage);
     // for tins and what not
     if ($additional_item ! null) {

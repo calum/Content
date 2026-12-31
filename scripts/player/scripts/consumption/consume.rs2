@@ -130,6 +130,8 @@ if ($skill_delay ! null) {
     %action_delay = calc(%action_delay + $skill_delay);
 }
 
+~relic_task_consume($obj); // relic hook
+~relic_consume_hooks($obj); // relic hook
 // consume effect
 jump($consume_effect);
 

@@ -600,6 +600,7 @@ if (oc_category($item) = category_112 | oc_category($item) = category_113 | oc_c
 ~displaymessage(^dm_default);
 
 [label,open_shade_chest](int $chest_tier, int $key_tier)
+~relic_shade_chest($chest_tier); // relic hook
 def_namedobj $treasure;
 def_int $treasure_amount = 1;
 def_int $treasure_value = 0;

@@ -75,6 +75,7 @@ switch_int(loc_angle) {
         }
 }
 mes("You manage to skillfully pass the trap.");
+~relic_hook(^relic_hook_trap_cross, 1); // relic hook
 
 [queue,regicide_move_trap_woodspring](loc $loc_type, coord $loc_coord, coord $coord)
 if(loc_find($loc_coord, $loc_type) = true & coord = $coord) {
@@ -164,6 +165,8 @@ if(stat_random(agility, 30, 155) = false) {
     ~regicide_tripwire_trigger;
 } else {
     mes("You successfully step over the tripwire.");
+    ~relic_hook(^relic_hook_trap_cross, 1); // relic hook
+    ~relic_hook(^relic_hook_trap_cross_tripwire, 1); // relic hook
 }
 p_teleport(movecoord(coord, $dx, 0, $dz));
 p_delay(3);
@@ -279,6 +282,7 @@ if(stat_random(agility, 160, 300) = false) {
 }
 ~agility_exactmove(agilityarena_dive_player, 20, 1, coord, $dest, 30, 49, $dir, false);
 mes("... you manage to cross safely.");
+~relic_hook(^relic_hook_trap_cross, 1); // relic hook
 
 [label,regicide_pitfall_falldown]
 mes("You fall onto the spikes.");

@@ -200,6 +200,7 @@ if ($random < 100) {
     obj_add(npc_coord, vial_water, 1, ^lootdrop_duration);
 } else if ($random < 483) {
     obj_add(npc_coord, viking_strung_lyre, 1, ^lootdrop_duration);
+    ~relic_hook(^relic_hook_drop_received_viking_strung_lyre, 1); // relic hook
 } else if ($random < 500) {
     obj_add(npc_coord, bucket_empty, 1, ^lootdrop_duration);
 } else if ($random < 504) {

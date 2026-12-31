@@ -181,6 +181,7 @@ switch_coord (loc_coord) {
 switch_coord (loc_coord) {
     case 0_50_50_4_7 : p_telejump(1_50_50_5_9); // Lumbridge Castle South - level 0
     case 0_50_50_4_29 : p_telejump(1_50_50_5_28); // Lumbridge Castle North - level 0
+        ~relic_hook(^relic_hook_stairs_lumbridge_north, 1); // relic hook
     case 0_40_50_12_40 : p_telejump(1_40_50_11_41); // Clock Tower - level 0
     case 0_41_51_24_46 : p_telejump(1_41_51_25_48); // Ardougne House - level 0
     case 0_41_51_49_36 : p_telejump(1_41_51_51_36); // Ardougne House - level 0

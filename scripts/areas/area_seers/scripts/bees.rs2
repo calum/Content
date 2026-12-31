@@ -25,6 +25,7 @@ if(%beehive_free = true) {
 // https://youtu.be/yC68rzkRvCQ?si=VSPc8U4LsvI0GqgS&t=30
 if(%beehive_free ! true) {
     mes("Suddenly bees fly out of the hive and sting you.");
+    ~relic_hook(^relic_hook_bee_sting, 1); // relic hook
     ~damage_self(2); // queue
     return;
 }

@@ -16,6 +16,7 @@ if($option = 1) {
     ~chatnpc("<p,neutral>Oh, not for years, but if you meet a talking chicken, you have probably met the professor in the manor north of here. A few years ago it was flying fish. That machine is a menace.");
 } else if($option = 3) {
     ~chatplayer("<p,angry>You mad old witch, you can't help me.");
+    ~relic_hook(^relic_hook_insult_aggie, 1); // relic hook
     @aggie_fine;
 } else if($option = 4) {
     ~chatplayer("<p,quiz>Can you make dyes for me please?");

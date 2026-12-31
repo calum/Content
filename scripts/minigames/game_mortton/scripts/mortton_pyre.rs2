@@ -209,6 +209,7 @@ npc_facesquare($pillar_coord);
 queue*(funeral_pyre_reward, 2)(loc_coord, loc_angle);  //2t min but can queue.
 
 [queue,funeral_pyre_reward](coord $coord, int $rotation)
+~relic_hook(^relic_hook_pyre_lit, 1); // relic hook
 def_coord $pillar_coord = ~get_pyre_pillar_coord($coord, $rotation);
 spotanim_map(smokepuff_large, $pillar_coord, 96, 0);
 sound_synth(smokepuff, 1, 0);

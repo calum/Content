@@ -17,6 +17,7 @@ if (map_members = ^false) {
 anim(human_fillbucket_sandpit, 0);
 inv_del(inv, bucket_empty, 1);
 inv_add(inv, bucket_sand, 1);
+if (~relic_in_rellekka = true) { ~relic_hook(^relic_hook_fill_sand_rellekka, 1); } // relic hook
 mes("You fill the bucket with sand.");
 
 [label,smelt_glass]
@@ -102,6 +103,7 @@ if (stat(crafting) < $level) { // no message
 inv_del(inv, molten_glass, 1);
 // add item
 inv_add(inv, $item, 1);
+~relic_task_obj($item, 1); // relic hook
 // display game message
 mes("You make <$name>.");
 // give xp

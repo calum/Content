@@ -28,6 +28,7 @@ if ($rare > 0) {
     session_log(^log_adventure, "Completed an Easy Clue Scroll.");
 }
 ~trail_complete;
+~relic_task_clue(^relic_clue_easy); // relic hook
 
 [proc,trail_clue_easy_normal]
 def_int $random = random(28);
@@ -64,6 +65,7 @@ switch_int ($random) {
 }
 
 [proc,trail_clue_easy_rare]
+~relic_hook(^relic_hook_clue_unique_easy, 1); // relic hook
 def_int $random = random(15);
 
 switch_int ($random) {

@@ -33,6 +33,7 @@ if ($land_coord = loc_coord) {
     // june 2006, https://youtu.be/1ITDFFB7aiI?t=158
     // - probably changed during the gnomeball rework
     mes("... and score!");
+    ~relic_hook(^relic_hook_gnomeball_goal, 1); // relic hook
     
     %score_gnomeball_game = min(add(max(%score_gnomeball_game, 0), 1), 5);
     if (%score_gnomeball_game = 5) {

@@ -180,6 +180,7 @@ if (stat_random(woodcutting, $tree_chance_low, $tree_chance_high) = true) {
         mes("You get some <lowercase(oc_name($product))>.");
         stat_advance(woodcutting, db_getfield($data, woodcutting_trees:productexp, 0));
         ~relic_gathered($product, 11); // relic hook
+        ~relic_task_tool($axe); // relic hook
     }
     if (random($deplete_chance) = 0 & ~relic_has(11) = 0) { // relic hook
         $respawnrate = ~scale_by_playercount($respawnrate);

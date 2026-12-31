@@ -93,10 +93,12 @@ if(sub(^max_32bit_int, inv_total(inv, $rune)) < $craft_count) {
 $total_ess = calc($craft_count / $rune_count_per_ess);
 
 inv_del(inv, blankrune, $total_ess);
+~relic_hook(^relic_hook_essence_runecrafted, $total_ess); // relic hook
+~relic_hook_value(^relic_hook_multiple_runes, $rune_count_per_ess); // relic hook
 stat_advance(runecraft, calc($total_ess * db_getfield($data, runecraft_table:experience, 0)));
 // later revs they just use oc_name($rune), i think after 2007 or so
 mes("You bind the temple's power into <db_getfield($data, runecraft_table:name, 0)> Runes.");
-~relic_task_obj($rune); // relic hook
+~relic_task_obj($rune, calc($total_ess * $rune_count_per_ess)); // relic hook
 inv_add(inv, $rune, calc($total_ess * $rune_count_per_ess));
 p_delay(3);
 
@@ -158,6 +160,7 @@ if ($last_item = db_getfield($data, runecraft_table:talisman, 0)) {
 }
 
 [proc,talisman_locate_coord](coord $altar_coord, coord $player_coord)
+~relic_hook(^relic_hook_talisman_locate, 1); // relic hook
 def_int $delta_x = calc(coordx($altar_coord) - coordx($player_coord));
 def_int $delta_z = calc(coordz($altar_coord) - coordz($player_coord));
 if ($delta_x < 0 & $delta_z > 0) {

@@ -138,6 +138,7 @@ if ($neck ! null & oc_category($neck) = category_557 & map_members = ^true) {
 }
 if (random($chance) = ^true) {
     def_namedobj $gem = ~mining_gem_table;
+    if ($gem ! null) { ~relic_hook(^relic_hook_gem_while_mining, 1); } // relic hook
     if ($gem ! null) {
         db_find(gem_cutting_table:uncut_gem, $gem);
         $data = db_findnext;
@@ -169,6 +170,7 @@ if (random($chance) = ^true) {
     }
     if (~magnus_intercept_ore(db_getfield($data, mining_table:ore_name, 0), db_getfield($data, mining_table:rock_exp, 0)) = true) { return; } // Intercept for Miscellania, you don't get the ore.
     def_int $relic_n = ~relic_gathered($output, 10); // relic hook (returns how many ore: 2 with Double Yield)
+    ~relic_task_tool(~pickaxe_checker); // relic hook
     stat_advance(mining, multiply(db_getfield($data, mining_table:rock_exp, 0), $relic_n));
     mes("You manage to mine some <db_getfield($data, mining_table:ore_name, 0)>.");
     ~relic_mine_again; // relic hook: Eternal Vein keeps the rock, so keep mining it
@@ -193,6 +195,7 @@ if ($neck ! null & oc_category($neck) = category_557 & map_members = ^true) {
 }
 if (random($chance) = ^true) {
     def_namedobj $gem = ~mining_gem_table;
+    if ($gem ! null) { ~relic_hook(^relic_hook_gem_while_mining, 1); } // relic hook
     if ($gem ! null) {
         inv_add(inv, $gem, 1);
         db_find(gem_cutting_table:uncut_gem, $gem);
@@ -207,6 +210,7 @@ if (random($chance) = ^true) {
     sound_synth(mine, 1, 0); // Sudden says its mine
     anim(null, 0);
     def_int $relic_n = ~relic_gathered(db_getfield($data, mining_table:rock_output, 0), 10); // relic hook (returns how many ore: 2 with Double Yield)
+    ~relic_task_tool(~pickaxe_checker); // relic hook
     stat_advance(mining, multiply(db_getfield($data, mining_table:rock_exp, 0), $relic_n));
     mes("You manage to mine some <db_getfield($data, mining_table:ore_name, 0)>.");
     ~relic_mine_again; // relic hook: Eternal Vein keeps the rock, so keep mining it
@@ -223,6 +227,7 @@ if ($data = null) {
     return;
 }
 inv_add(inv, db_getfield($data, mining_table:rock_output, 0), 1);
+~relic_task_obj(db_getfield($data, mining_table:rock_output, 0), 1); // relic hook
 stat_advance(mining, db_getfield($data, mining_table:rock_exp, 0));
 // mes("You manage to mine an unbound rune stone."); probably removed with law altar?
 p_oploc(3);
@@ -257,6 +262,7 @@ if (stat_random(mining, $low, $high) = true) {
     def_int $count;
     $gem, $count = ~roll_on_drop_table(gem_rock_table);
     inv_add(inv, $gem, 1);
+    if ($gem ! null) { ~relic_hook(^relic_hook_gem_while_mining, 1); } // relic hook
     stat_advance(mining, db_getfield($data, mining_table:rock_exp, 0));
 
     db_find(gem_cutting_table:uncut_gem, $gem);

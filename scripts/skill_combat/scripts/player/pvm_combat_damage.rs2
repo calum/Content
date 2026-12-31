@@ -100,4 +100,5 @@ if(npc_type = salarin_the_twisted) {
 else if (npc_type = chronozon) {
     ~chronozon_spell($spell);
 }
+~relic_spell_kill($spell, $damage); // relic hook
 return($damage);

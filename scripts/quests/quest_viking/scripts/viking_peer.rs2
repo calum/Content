@@ -183,6 +183,7 @@ if($op = 2) {
 @peer_deposit;
 
 [label,peer_deposit]
+~relic_hook(^relic_hook_peer_deposit, 1); // relic hook
 def_int $size = inv_size(inv);
 def_int $dep_count;
 def_int $i = 0;

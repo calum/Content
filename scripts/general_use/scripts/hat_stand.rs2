@@ -10,4 +10,5 @@ p_delay(1);
 inv_dropslot(inv, coord, $slot, calc(calc(^lootdrop_duration * 3) / 2));
 sound_synth(put_down, 1, 0);
 p_delay(0);
+~relic_hook(^relic_hook_hat_stand, 1); // relic hook
 ~mesbox("Oops - it fell off the hatstand!");

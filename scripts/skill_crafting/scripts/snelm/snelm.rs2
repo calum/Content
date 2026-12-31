@@ -10,6 +10,7 @@ if(stat(crafting) < 15) {
 }
 inv_del(inv, $shell, 1);
 inv_add(inv, oc_param($shell, next_obj_stage), 1);
+~relic_task_obj(oc_param($shell, next_obj_stage), 1); // relic hook
 mes("You chisel the shell into a helmet.");
 anim(human_snailshellcutting, 0);
 stat_advance(crafting, 325);

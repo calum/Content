@@ -14,6 +14,7 @@ if($entering = true & stat(magic) < 66) {
     }
     return;
 }
+if ($entering = true) { ~relic_hook(^relic_hook_guild_door_magic, 1); } // relic hook
 ~open_and_close_double_door2($entering, $side, door_open);
 
 [oploc1,wiztowerportal]

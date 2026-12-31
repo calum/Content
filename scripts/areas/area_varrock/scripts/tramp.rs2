@@ -6,6 +6,7 @@ switch_int(~p_choice4("Sorry, I haven't got any.", 1, "Go get a job!", 2, "Ok. H
         ~chatnpc("<p,sad>Thanks anyway.");
     case 2 :
         ~chatplayer("<p,angry>Go get a job!");
+        ~relic_hook(^relic_hook_insult_tramp, 1); // relic hook
         ~chatnpc("<p,angry>You startin?|I hope your nose falls off!");
     case 3 :
         ~chatplayer("<p,happy>Ok. Here you go.");

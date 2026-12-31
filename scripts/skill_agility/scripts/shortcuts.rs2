@@ -269,3 +269,4 @@ if(stat_random(agility, 50, 253) = false) {
 }
 stat_advance(agility, 30);
 mes("You manage to make the jump.");
+~relic_hook(^relic_hook_shortcut_shilo_stepping_stones, 1); // relic hook
