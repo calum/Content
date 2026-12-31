@@ -107,6 +107,9 @@ switch_int ($damagetype) {
 }
 
 [proc,player_in_combat_check]()(boolean)
+if (~inferno_attack_allowed = false) { // inferno hook: the fallen may not fight from the waiting room
+    return(false);
+}
 if (~mm_wearing_greegree = true) {
     ~mesbox("You cannot attack as a monkey.");
     return(false);
