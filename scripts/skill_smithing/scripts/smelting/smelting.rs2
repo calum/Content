@@ -201,9 +201,9 @@ if (struct_param($struct, ingredient_secondary) ! null) {
 def_namedobj $product = struct_param($struct, product);
 if ($product = iron_bar) {
     // if player is wearing ring of forging
-    if (inv_total(worn, ring_of_forging) > 0 & map_members = ^true) {
+    if (inv_total(worn, ring_of_forging) > 0 & map_members = ^true & ~relic_teammate_near = false) { // relic hook
         ~lose_charge_ring_of_forging;
-    } else if (randominc(1) = 1) { // else assume 50% chance of success
+    } else if (~relic_iron_smelts = false) { // relic hook; else assume 50% chance of success
         mes("The ore is too impure and you fail to refine it.");
         if(sub($count,1) > 0) {
             %action_delay = add(map_clock, 1);
@@ -252,9 +252,9 @@ if (struct_param($struct, ingredient_secondary) ! null) {
 
 if ($bar = iron_bar) {
     // if player is wearing ring of forging
-    if (inv_total(worn, ring_of_forging) > 0 & map_members = ^true) {
+    if (inv_total(worn, ring_of_forging) > 0 & map_members = ^true & ~relic_teammate_near = false) { // relic hook
         ~lose_charge_ring_of_forging;
-    } else if (randominc(1) = 1) { // else assume 50% chance of success
+    } else if (~relic_iron_smelts = false) { // relic hook; else assume 50% chance of success
         mes("The ore is too impure and you fail to refine it.");
         return;
     }

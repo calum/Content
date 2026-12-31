@@ -49,7 +49,7 @@ if (%action_delay = calc(map_clock + 3)) {
     sound_synth(net, 1, 0);
     p_opnpc(4);
 } else if (%action_delay = map_clock) {
-    if (stat_random(fishing, 100, 250) = true) {
+    if (~relic_loot_roll(fishing, 100, 250) = true) { // relic hook
         inv_add(inv, tbwt_raw_karambwanji, 1);
         ~relic_task_obj(tbwt_raw_karambwanji, 1); // relic hook
         ~relic_gather_xp(fishing, 50); // relic hook
@@ -86,7 +86,7 @@ if (%action_delay < map_clock) {
     %action_delay = calc(map_clock + ~relic_gather_delay(5)); // relic hook
 } else if (%action_delay = map_clock) {
     anim(human_smallnet, 0);
-    if (stat_random(fishing, 100, 250) = true) {
+    if (~relic_loot_roll(fishing, 100, 250) = true) { // relic hook
         inv_add(inv, tbwt_raw_karambwanji, 1);
         ~relic_task_obj(tbwt_raw_karambwanji, 1); // relic hook
         ~relic_gather_xp(fishing, 50); // relic hook

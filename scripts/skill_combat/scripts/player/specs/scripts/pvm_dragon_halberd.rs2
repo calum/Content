@@ -58,7 +58,7 @@ def_int $damage = 0;
 def_int $maxhit = scale(110, 100, %com_maxhit);
 def_int $attackroll = scale($scale, 100, ~pvm_attack_roll(%damagetype));
 def_int $defenceroll = ~npc_defence_roll_specific(^slash_style);
-if (randominc($attackroll) > randominc($defenceroll)) {
+if (~relic_team_hit($attackroll) = true | randominc($attackroll) > randominc($defenceroll)) { // relic hook: team bonus
     $damage = ~pvm_melee_damage($maxhit);
     def_int $damage_capped = min($damage, npc_stat(hitpoints));
     ~give_combat_experience(%damagestyle, $damage_capped, %npc_combat_xp_multiplier);

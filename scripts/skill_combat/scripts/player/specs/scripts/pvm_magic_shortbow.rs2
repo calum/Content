@@ -37,7 +37,7 @@ def_int $combat_stat = ~combat_stat(add(stat(ranged), 10), oc_param($ammo, range
 def_int $maxhit = ~combat_maxhit($combat_stat);
 def_int $attackroll = scale(10, 7, ~pvm_attack_roll(%damagetype)); // 43% bonus accuracy
 def_int $defenceroll = ~npc_defence_roll_specific(^ranged_style);
-if (randominc($attackroll) > randominc($defenceroll)) {
+if (~relic_team_hit($attackroll) = true | randominc($attackroll) > randominc($defenceroll)) { // relic hook: team bonus
     $damage = ~pvm_ranged_damage($maxhit);
     def_int $damage_capped = min($damage, npc_stat(hitpoints));
     ~give_combat_experience(%damagestyle, $damage_capped, %npc_combat_xp_multiplier);

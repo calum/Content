@@ -59,6 +59,9 @@ if (~ma_enhanced_accuracy = true) { // mad angel hook (mods/madangel)
 }
 def_int $attack_roll = ~pvm_attack_roll($damagetype);
 def_int $defence_roll = ~npc_defence_roll_specific($damagetype);
+if (~relic_team_hit($attack_roll) = true) { // relic hook: team bonus
+    return(true);
+}
 switch_int (~mastery_hit_roll($damagetype, $attack_roll, $defence_roll)) { // mastery hook
     case 1 : return(true);
     case 0 : return(false);

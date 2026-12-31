@@ -6,7 +6,7 @@ def_int $damage_capped = 0;
 // https://archive.ph/QQRNa, rolled against npc slash def, but uses current damage type
 def_int $attack_roll = ~pvm_attack_roll(%damagetype);
 def_int $defence_roll = ~npc_defence_roll_specific(^slash_style);
-if (randominc($attack_roll) > randominc($defence_roll)) {
+if (~relic_team_hit($attack_roll) = true | randominc($attack_roll) > randominc($defence_roll)) { // relic hook: team bonus
     $damage = ~pvm_melee_damage($maxhit);
     $damage_capped = min($damage, npc_stat(hitpoints));
     ~give_combat_experience(%damagestyle, $damage_capped, %npc_combat_xp_multiplier);
