@@ -81,7 +81,7 @@ if (stat(fletching) < $level) {
 anim(human_fletching, 0);
 sound_synth(fletch, 1, 0);
 if (%action_delay < map_clock) {
-    %action_delay = add(map_clock, 2);
+    %action_delay = add(map_clock, ~relic_flow_delay(2)); // relic hook
 }
 weakqueue*(fletch_logs, sub(%action_delay, map_clock))($log, $process_count, $message, $fletching_experience, $product, $level, $count);
 
@@ -97,6 +97,10 @@ if (stat(fletching) < $level) {
     ~doubleobjbox($log, $product, "You need a Fletching level of at least <tostring($level)> to make <~add_article(lowercase(oc_name($product)))>.", 200);
     return;
 }
+if (~relic_fletch_all($log, $message, $fletching_experience, $product, $count) = true) { // relic hook
+    anim(null, 20); // relic hook
+    return; // relic hook
+} // relic hook
 inv_del(inv, $log, 1);
 mes($message);
 stat_advance(fletching, $fletching_experience);
@@ -107,5 +111,5 @@ if(sub($process_count, 1) < 1) {
     anim(null, 20);
     return;
 }
-%action_delay = add(map_clock, 2);
+%action_delay = add(map_clock, ~relic_flow_delay(2)); // relic hook
 @process_fletch_logs($log, sub($process_count, 1), $message, $fletching_experience, $product, $level, $count);

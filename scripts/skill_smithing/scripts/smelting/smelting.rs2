@@ -155,11 +155,11 @@ if (afk_event = ^true) {
     return;
 }
 if (%action_delay < map_clock) {
-    %action_delay = calc(map_clock + 3);
+    %action_delay = calc(map_clock + ~relic_flow_delay(3)); // relic hook
     anim(human_furnace, 0);
     sound_synth(furnace, 1, 0);
     mes(struct_param($struct, processmessage));
-    weakqueue*(smelting_ore, 4)($struct, $count);
+    weakqueue*(smelting_ore, ~relic_flow_delay(4))($struct, $count); // relic hook
 } else {
     weakqueue*(start_smelt_ore, calc(%action_delay - map_clock - 1))($struct, $count);
 }
@@ -185,11 +185,11 @@ if ($secondary_total < struct_param($struct, ingredient_secondary_count)) {
     mes(struct_param($struct, queueore_secondary));
     return;
 }
-%action_delay = calc(map_clock + 3);
+%action_delay = calc(map_clock + ~relic_flow_delay(3)); // relic hook
 anim(human_furnace, 0); // plays here for somereason
 sound_synth(furnace, 1, 0);
 mes(struct_param($struct, processmessage));
-weakqueue*(smelting_ore, 3)($struct, $count);
+weakqueue*(smelting_ore, ~relic_flow_step(3))($struct, $count); // relic hook
 
 [queue,smelting_ore](struct $struct, int $count)
 // delete main ore
@@ -241,7 +241,7 @@ anim(human_furnace, 0);
 sound_synth(furnace, 0, 0);
 mes(struct_param($struct, processmessage));
 
-p_delay(2);
+p_delay(~relic_flow_delay(2)); // relic hook
 
 // delete main ore
 inv_del(inv, struct_param($struct, ingredient), struct_param($struct, bar_count));

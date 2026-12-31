@@ -18,6 +18,7 @@ if (string_length($message) > 0) {
 // usually called right after level check, and right before inv space check.
 // inv space check doesnt seem to have consistent behavior so its not included in this proc.
 [proc,check_fish_equipment](namedobj $fish_equipment)(boolean)
+if (~relic_has(32) = 1) return(true); // relic hook: bare hands
 def_struct $struct = oc_param($fish_equipment, fish_equipment_struct);
 // check if they have fishing equipment
 if (inv_total(inv, $fish_equipment) < 1) {
@@ -38,6 +39,7 @@ return(true);
 
 // proc for fish rolls
 [proc,fish_roll](namedobj $fish1, namedobj $fish2, namedobj $equipment, namedobj $bait)
+$bait = ~relic_bait($bait); // relic hook
 if (npc_param(is_whirlpool) = ^true) {
     ~macro_whirlpool_attempt_take_equipment($equipment);
     return;
@@ -51,7 +53,7 @@ if ($fish2 ! null) {
         }
         if (~frodi_intercept_fish(struct_param($struct2, productmessage)) = true) { return; } // Intercept for Miscellania, you don't get the fish.
         def_int $relic_n2 = ~relic_fished($fish2); // relic hook (fish count: 2 with Double Yield)
-        stat_advance(fishing, multiply(struct_param($struct2, productexp), $relic_n2));
+        ~relic_gather_xp(fishing, multiply(struct_param($struct2, productexp), $relic_n2)); // relic hook
         mes(struct_param($struct2, productmessage));
         return;
     }
@@ -59,19 +61,20 @@ if ($fish2 ! null) {
 
 if ($fish1 ! null) {
     def_struct $struct1 = oc_param($fish1, fishing_struct);
-    if (stat_random(fishing, struct_param($struct1, success_low), struct_param($struct1, success_high)) = true) {
+    if (~relic_retry(stat_random(fishing, struct_param($struct1, success_low), struct_param($struct1, success_high))) = true) { // relic hook
         if ($bait ! null) {
             inv_del(inv, $bait, 1);
         }
         if (~frodi_intercept_fish(struct_param($struct1, productmessage)) = true) { return; } // Intercept for Miscellania, you don't get the fish.
         def_int $relic_n1 = ~relic_fished($fish1); // relic hook (fish count: 2 with Double Yield)
-        stat_advance(fishing, multiply(struct_param($struct1, productexp), $relic_n1));
+        ~relic_gather_xp(fishing, multiply(struct_param($struct1, productexp), $relic_n1)); // relic hook
         mes(struct_param($struct1, productmessage));
         return;
     }
 }
 
 [proc,fish_roll_loc](namedobj $fish1, namedobj $fish2, namedobj $bait)
+$bait = ~relic_bait($bait); // relic hook
 if ($fish2 ! null) { // if fish2 isnt null and roll for 2nd fish passes
     def_struct $struct2 = oc_param($fish2, fishing_struct);
     if (stat_random(fishing, struct_param($struct2, success_low), struct_param($struct2, success_high)) = true) {
@@ -82,14 +85,14 @@ if ($fish2 ! null) { // if fish2 isnt null and roll for 2nd fish passes
         if (~frodi_intercept_fish(struct_param($struct2, productmessage)) = true) { return; } // Intercept for Miscellania, you don't get the fish.
         // give fish and display message
         def_int $relic_n2 = ~relic_fished($fish2); // relic hook (fish count: 2 with Double Yield)
-        stat_advance(fishing, multiply(struct_param($struct2, productexp), $relic_n2));
+        ~relic_gather_xp(fishing, multiply(struct_param($struct2, productexp), $relic_n2)); // relic hook
         mes(struct_param($struct2, productmessage));
         return;
     }
 }
 if ($fish1 ! null) { // else if fish1 isnt null and roll for 1st fish passes
     def_struct $struct1 = oc_param($fish1, fishing_struct);
-    if (stat_random(fishing, struct_param($struct1, success_low), struct_param($struct1, success_high)) = true) {
+    if (~relic_retry(stat_random(fishing, struct_param($struct1, success_low), struct_param($struct1, success_high))) = true) { // relic hook
         if ($bait ! null) {
             // delete bait
             inv_del(inv, $bait, 1);
@@ -97,7 +100,7 @@ if ($fish1 ! null) { // else if fish1 isnt null and roll for 1st fish passes
         if (~frodi_intercept_fish(struct_param($struct1, productmessage)) = true) { return; } // Intercept for Miscellania, you don't get the fish.
         // give fish and display message
         def_int $relic_n1 = ~relic_fished($fish1); // relic hook (fish count: 2 with Double Yield)
-        stat_advance(fishing, multiply(struct_param($struct1, productexp), $relic_n1));
+        ~relic_gather_xp(fishing, multiply(struct_param($struct1, productexp), $relic_n1)); // relic hook
         mes(struct_param($struct1, productmessage));
     }
 }

@@ -15,7 +15,7 @@ if (~relic_keeps_secondary($ingredient, $solvent) = 0) { // relic hook
 inv_del(inv, $solvent, 1);
 // There is always a guaranteed slot available.
 ~relic_task_obj($mixture, 1); // relic hook
-inv_add(inv, $mixture, 1);
+inv_add(inv, ~relic_potion_doses($mixture), 1); // relic hook
 
 if($mixture = mort_serum3 & %morttonquest = ^mortton_read_diary) {
     %morttonquest = ^mortton_made_serum;

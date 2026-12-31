@@ -153,7 +153,7 @@ if (random($chance) = ^true) {
             mes("You just found <~add_article(oc_name(db_getfield($data, gem_cutting_table:cut_gem, 0)))>!");
         }
     }
-} else if (stat_random(mining, db_getfield($data, mining_table:rock_successchance, 0)) = true) {
+} else if (~relic_retry(stat_random(mining, db_getfield($data, mining_table:rock_successchance, 0))) = true) { // relic hook
     // They added a 1t p_delay in this update: https://oldschool.runescape.wiki/w/Update:Special_Attacks
     p_delay(0);
     // deplete
@@ -170,8 +170,8 @@ if (random($chance) = ^true) {
     }
     if (~magnus_intercept_ore(db_getfield($data, mining_table:ore_name, 0), db_getfield($data, mining_table:rock_exp, 0)) = true) { return; } // Intercept for Miscellania, you don't get the ore.
     def_int $relic_n = ~relic_gathered($output, 10); // relic hook (returns how many ore: 2 with Double Yield)
-    ~relic_task_tool(~pickaxe_checker); // relic hook
-    stat_advance(mining, multiply(db_getfield($data, mining_table:rock_exp, 0), $relic_n));
+    ~relic_task_tool(~relic_real_tool(~pickaxe_checker)); // relic hook
+    ~relic_gather_xp(mining, multiply(db_getfield($data, mining_table:rock_exp, 0), $relic_n)); // relic hook
     mes("You manage to mine some <db_getfield($data, mining_table:ore_name, 0)>.");
     ~relic_mine_again; // relic hook: Eternal Vein keeps the rock, so keep mining it
     return;
@@ -202,7 +202,7 @@ if (random($chance) = ^true) {
         $data = db_findnext;
         mes("You just found <~add_article(oc_name(db_getfield($data, gem_cutting_table:cut_gem, 0)))>!");
     }
-} else if (stat_random(mining, db_getfield($data, mining_table:rock_successchance, 0)) = true) {
+} else if (~relic_retry(stat_random(mining, db_getfield($data, mining_table:rock_successchance, 0))) = true) { // relic hook
     // deplete
     def_int $respawn = ~scale_by_playercount(db_getfield($data, mining_table:rock_respawnrate, 0));
     // Temp note: dur does not need updated
@@ -210,8 +210,8 @@ if (random($chance) = ^true) {
     sound_synth(mine, 1, 0); // Sudden says its mine
     anim(null, 0);
     def_int $relic_n = ~relic_gathered(db_getfield($data, mining_table:rock_output, 0), 10); // relic hook (returns how many ore: 2 with Double Yield)
-    ~relic_task_tool(~pickaxe_checker); // relic hook
-    stat_advance(mining, multiply(db_getfield($data, mining_table:rock_exp, 0), $relic_n));
+    ~relic_task_tool(~relic_real_tool(~pickaxe_checker)); // relic hook
+    ~relic_gather_xp(mining, multiply(db_getfield($data, mining_table:rock_exp, 0), $relic_n)); // relic hook
     mes("You manage to mine some <db_getfield($data, mining_table:ore_name, 0)>.");
     ~relic_mine_again; // relic hook: Eternal Vein keeps the rock, so keep mining it
     return;
@@ -228,7 +228,7 @@ if ($data = null) {
 }
 inv_add(inv, db_getfield($data, mining_table:rock_output, 0), 1);
 ~relic_task_obj(db_getfield($data, mining_table:rock_output, 0), 1); // relic hook
-stat_advance(mining, db_getfield($data, mining_table:rock_exp, 0));
+~relic_gather_xp(mining, db_getfield($data, mining_table:rock_exp, 0)); // relic hook
 // mes("You manage to mine an unbound rune stone."); probably removed with law altar?
 p_oploc(3);
 
@@ -248,7 +248,7 @@ if ($neck ! null & oc_category($neck) = category_557 & map_members = ^true) {
     $low = multiply($low, 3);
     $high = multiply($high, 3);
 }
-if (stat_random(mining, $low, $high) = true) {
+if (~relic_retry(stat_random(mining, $low, $high)) = true) { // relic hook
     // They added a 1t p_delay in this update: https://oldschool.runescape.wiki/w/Update:Special_Attacks
     // p_delay(0);
     // deplete
@@ -263,7 +263,7 @@ if (stat_random(mining, $low, $high) = true) {
     $gem, $count = ~roll_on_drop_table(gem_rock_table);
     inv_add(inv, $gem, 1);
     if ($gem ! null) { ~relic_hook(^relic_hook_gem_while_mining, 1); } // relic hook
-    stat_advance(mining, db_getfield($data, mining_table:rock_exp, 0));
+    ~relic_gather_xp(mining, db_getfield($data, mining_table:rock_exp, 0)); // relic hook
 
     db_find(gem_cutting_table:uncut_gem, $gem);
     $data = db_findnext;

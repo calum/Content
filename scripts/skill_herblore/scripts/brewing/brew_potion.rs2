@@ -144,6 +144,7 @@ if ($mixture = null) {
     return(false);
 }
 ~brew_potion($struct, $ingredient, $solvent, $message, $mixture, $experience);
+~relic_brew_all($struct, $ingredient, $solvent, $message, $mixture, $experience); // relic hook
 return(true);
 
 [proc,get_brew_struct](obj $used_on, obj $used_with)(struct)

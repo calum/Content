@@ -53,7 +53,7 @@ inv_del(inv, oc_param($empty_source, next_obj_stage), 1);
 inv_add(inv, $empty_source, 1);
 //add soft clay
 inv_add(inv, softclay, 1);
-p_delay(1); // 2 ticks
+p_delay(~relic_flow_step(1)); // relic hook // 2 ticks
 mes("You now have some soft workable clay.");
 
 [label,craft_pottery_interface] 
@@ -81,7 +81,7 @@ if (stat(crafting) < $level) {
 sound_synth(pottery, 1, 0);
 anim(human_potterywheel, 0);
 if (%action_delay < map_clock) {
-    %action_delay = add(map_clock, 2);
+    %action_delay = add(map_clock, ~relic_flow_delay(2)); // relic hook
 }
 weakqueue*(craft_pottery, sub(%action_delay, map_clock))($item, $struct, $name, $level, $count);
 
@@ -101,7 +101,7 @@ mes("You make the clay into a <substring($name, 8, string_length($name))>.");
 if(sub($count, 1) < 1) {
     return;
 }
-%action_delay = add(map_clock, 2);
+%action_delay = add(map_clock, ~relic_flow_delay(2)); // relic hook
 @process_craft_pottery($item, $struct, $name, $level, sub($count, 1));
 
 [label,fire_pottery_interface]
@@ -133,7 +133,7 @@ if(inv_total(inv, $item) = 0) {
 }
 sound_synth(furnace, 1, 0);
 anim(potteryoven_quick, 0);
-%action_delay = add(map_clock, 5);
+%action_delay = add(map_clock, ~relic_flow_delay(5)); // relic hook
 // https://youtu.be/WGbO-Xwk8b8?si=XbTK8PmCThppp33m&t=226, seems like it defaults to using "item"
 // osrs still does this today for cups but not pot lids
 mes("You put <~add_article(~singularise($name_plural))> in the oven.");
@@ -166,11 +166,11 @@ mes("You put the <oc_name(struct_param($struct, product))> in the oven.");
 sound_synth(furnace, 1, 0);
 anim(human_furnace, 0);
 
-p_delay(2);
+p_delay(~relic_flow_step(2)); // relic hook
 
 mes("The <oc_name(struct_param($struct, product))> hardens in the oven.");
 
-p_delay(2);
+if (~relic_flow_ticks(3) = 3) p_delay(2); // relic hook
 
 def_namedobj $product = struct_param($struct, product);
 // delete unfired item

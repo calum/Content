@@ -6,6 +6,7 @@ if ($pickaxe = null) {
     ~mesbox("You need a Pickaxe to mine this rock. You do not have a Pickaxe which you have the Mining level to use.");
     return;
 }
+if (~relic_bare_hands($pickaxe) = true) return; // relic hook
 def_namedobj $pickaxe_head = oc_param($pickaxe, pickaxe_head);
 
 // todo: use inv_changeslot?

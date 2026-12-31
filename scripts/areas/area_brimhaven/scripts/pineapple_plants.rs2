@@ -1,12 +1,12 @@
 [oploc1,_pineapple_plant_wild]
-if (inv_freespace(inv) = 0) {
+if (~relic_crop_full(pineapple) = true) { // relic hook
     mes("You don't have enough room in your inventory.");
     return;
 }
 
 // Temp note: dur does not need updated
 loc_change(loc_param(next_loc_stage), 500);
-inv_add(inv, pineapple, 1);
+~relic_picked(pineapple); // relic hook
 
 mes("You pick a pineapple.");
 ~relic_hook(^relic_hook_pick_pineapple, 1); // relic hook

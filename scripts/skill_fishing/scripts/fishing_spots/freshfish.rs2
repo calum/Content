@@ -69,7 +69,7 @@ if (~check_fish_equipment(fly_fishing_rod) = false) {
 }
 // check if inv is full
 // 0 feathers is checked earlier
-if (inv_freespace(inv) = 0 & ~relic_has(27) = 0 & inv_total(inv, feather) > 1) {
+if (inv_freespace(inv) = 0 & ~relic_has(27) = 0 & ~relic_bait_count(feather) > 1) { // relic hook
     anim(null, 0);
     ~mesbox("You can't carry any more fish.");
     return;
@@ -132,7 +132,7 @@ if (~check_fish_equipment(fishing_rod) = false) {
     return;
 }
 // check if inv is full
-if (inv_freespace(inv) = 0 & ~relic_has(27) = 0 & inv_total(inv, fishing_bait) > 1) {
+if (inv_freespace(inv) = 0 & ~relic_has(27) = 0 & ~relic_bait_count(fishing_bait) > 1) { // relic hook
     anim(null, 0);
     ~mesbox("You can't carry any more fish.");
     return;

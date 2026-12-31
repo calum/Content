@@ -173,6 +173,7 @@ if(calc(%wilderness_course_progress + 1) >= $completed) {
 }
 if(%wilderness_course_progress = 5) {
     ~relic_task_lap(^relic_lap_wilderness); // relic hook
+    ~relic_hotfoot_lap(5714); // relic hook
     mes("You reach the top.");
     stat_advance(agility, 4989);
     %wilderness_course_progress = 0;

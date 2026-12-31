@@ -52,12 +52,12 @@ if (%action_delay = calc(map_clock + 3)) {
     if (stat_random(fishing, 100, 250) = true) {
         inv_add(inv, tbwt_raw_karambwanji, 1);
         ~relic_task_obj(tbwt_raw_karambwanji, 1); // relic hook
-        stat_advance(fishing, 50);
+        ~relic_gather_xp(fishing, 50); // relic hook
         mes("You catch a Karambwanji.");
-    } else if (stat_random(fishing, 48, 256) = true) {
-        inv_add(inv, raw_shrimp, 1);
+    } else if (~relic_retry(stat_random(fishing, 48, 256)) = true) { // relic hook
+        ~relic_net_fish(raw_shrimp); // relic hook
         ~relic_task_obj(raw_shrimp, 1); // relic hook
-        stat_advance(fishing, 100);
+        ~relic_gather_xp(fishing, 100); // relic hook
         mes("You catch some shrimp.");
     }
 }
@@ -89,12 +89,12 @@ if (%action_delay < map_clock) {
     if (stat_random(fishing, 100, 250) = true) {
         inv_add(inv, tbwt_raw_karambwanji, 1);
         ~relic_task_obj(tbwt_raw_karambwanji, 1); // relic hook
-        stat_advance(fishing, 50);
+        ~relic_gather_xp(fishing, 50); // relic hook
         mes("You catch a Karambwanji.");
-    } else if (stat_random(fishing, 48, 256) = true) {
-        inv_add(inv, raw_shrimp, 1);
+    } else if (~relic_retry(stat_random(fishing, 48, 256)) = true) { // relic hook
+        ~relic_net_fish(raw_shrimp); // relic hook
         ~relic_task_obj(raw_shrimp, 1); // relic hook
-        stat_advance(fishing, 100);
+        ~relic_gather_xp(fishing, 100); // relic hook
         mes("You catch some shrimp.");
     }
 }
@@ -109,14 +109,14 @@ if (stat(fishing) < 65) {
     mes("You need to be at least level 65 Fishing to catch Karambwan.");
     return;
 }
-if (inv_total(inv, tbwt_karambwan_vessel) > 0 & inv_total(inv, tbwt_karambwan_vessel_loaded_with_karambwanji) = 0) {
+if (~relic_has(32) = 0 & inv_total(inv, tbwt_karambwan_vessel) > 0 & inv_total(inv, tbwt_karambwan_vessel_loaded_with_karambwanji) = 0) { // relic hook
     ~mesbox("You need to load your vessel with a karambwanji to fish here.");
     return;
 }
 if (~check_fish_equipment(tbwt_karambwan_vessel_loaded_with_karambwanji) = false) {
     return;
 }
-if (inv_freespace(inv) < 1 & ~relic_has(27) = 0) { // relic hook
+if (inv_freespace(inv) < 1 & (~relic_has(27) = 0 | ~relic_has(32) = 1)) { // relic hook
     ~mesbox("You can't carry any more Karambwan.");
     return;
 }
@@ -125,15 +125,13 @@ anim(human_octopus_pot, 0);
 mes("You lower the Karambwan vessel.");
 sound_synth(fishing_cast, 1, 0);
 p_delay(5);
-if (stat_random(fishing, 5, 160) = true) {
-    inv_del(inv, tbwt_karambwan_vessel_loaded_with_karambwanji, 1);
-    inv_add(inv, tbwt_karambwan_vessel, 1);
+if (~relic_retry(stat_random(fishing, 5, 160)) = true) { // relic hook
+    ~relic_vessel_use; // relic hook
     inv_add(inv, tbwt_raw_karambwan, 1);
     ~relic_task_obj(tbwt_raw_karambwan, 1); // relic hook
-    stat_advance(fishing, 1050);
+    ~relic_gather_xp(fishing, 1050); // relic hook
     mes("You catch a Karambwan!");
 } else {
     mes("A Karambwan deftly snatches the Karambwanji from your vessel!");
-    inv_del(inv, tbwt_karambwan_vessel_loaded_with_karambwanji, 1);
-    inv_add(inv, tbwt_karambwan_vessel, 1);
+    ~relic_vessel_use; // relic hook
 }

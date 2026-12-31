@@ -1,7 +1,7 @@
 // Pickable Potatoes
 [oploc2,potato]
 p_arrivedelay;
-if(inv_freespace(inv) = 0) {
+if(~relic_crop_full(potato) = true) { // relic hook
     mes("You don't have room for this potato.");
     p_teleport(loc_coord);
     p_delay(0);
@@ -13,7 +13,7 @@ if(inv_freespace(inv) = 0) {
 // Pickable Wheat
 [oploc2,wheat]
 p_arrivedelay;
-if(inv_freespace(inv) = 0) {
+if(~relic_crop_full(grain) = true) { // relic hook
     mes("You can't carry any more grain.");
     p_teleport(loc_coord);
     p_delay(0);
@@ -31,7 +31,7 @@ if(inv_freespace(inv) = 0) {
 // Pickable Onion
 [oploc2,onion]
 p_arrivedelay;
-if(inv_freespace(inv) = 0) {
+if(~relic_crop_full(onion) = true) { // relic hook
     mes("You don't have room for this onion.");
     p_teleport(loc_coord);
     p_delay(0);
@@ -43,7 +43,7 @@ if(inv_freespace(inv) = 0) {
 // Pickable Cabbage
 [oploc2,cabbage]
 p_arrivedelay;
-if(inv_freespace(inv) = 0) {
+if(~relic_crop_full(cabbage) = true) { // relic hook
     mes("You don't have room for this cabbage.");
     p_teleport(loc_coord);
     p_delay(0);
@@ -56,7 +56,7 @@ if(inv_freespace(inv) = 0) {
 // Pickable flax
 // Could only pick one flax at a time until this update: https://oldschool.runescape.wiki/w/Update:Santa,_Flax_and_Castlewars
 [oploc2,flax]
-if(inv_freespace(inv) = 0) {
+if(~relic_crop_full(flax) = true) { // relic hook
     mes("You can't carry any more flax.");
 } else {
     // macro event
@@ -69,7 +69,7 @@ if(inv_freespace(inv) = 0) {
     sound_synth(pick, 1, 0);
     mes("You pick some flax.");
     ~relic_hook(^relic_hook_pick_flax, 1); // relic hook
-    inv_add(inv, flax, 1);
+    ~relic_picked(flax); // relic hook
 
     if (random(16) < 3) {
         loc_del(10);

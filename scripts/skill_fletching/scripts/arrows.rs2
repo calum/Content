@@ -27,10 +27,10 @@ if (map_members = ^false) {
     mes(^mes_members_fletching); // guess
     return;
 }
-def_int $feather_count = min(inv_total(inv, feather), 15);
-def_int $shaft_count = min(inv_total(inv, arrow_shaft), 15);
+def_int $feather_count = min(inv_total(inv, feather), ~relic_fletch_cap(15)); // relic hook
+def_int $shaft_count = min(inv_total(inv, arrow_shaft), ~relic_fletch_cap(15)); // relic hook
 def_int $arrow_count = min($feather_count, $shaft_count);
-if(inv_itemspace(inv, headless_arrow, $arrow_count, inv_size(inv)) = false & (inv_total(inv, feather) > 15 | inv_total(inv, arrow_shaft) > 15)) {
+if(inv_itemspace(inv, headless_arrow, $arrow_count, inv_size(inv)) = false & (inv_total(inv, feather) > ~relic_fletch_cap(15) | inv_total(inv, arrow_shaft) > ~relic_fletch_cap(15))) { // relic hook
     mes("You do not have enough inventory space for the headless arrows."); // OSRS
     return;
 }
@@ -62,6 +62,7 @@ if ($data = null) {
 def_namedobj $product;
 def_int $max_count;
 $product, $max_count = db_getfield($data, fletching_table:product, 0);
+$max_count = ~relic_fletch_cap($max_count); // relic hook
 def_int $level = db_getfield($data, fletching_table:level, 0);
 if (stat(fletching) < $level) {
     // osrs

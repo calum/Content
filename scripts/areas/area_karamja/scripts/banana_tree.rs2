@@ -1,12 +1,12 @@
 [oploc1,_banana_tree]
-if (inv_freespace(inv) = 0) {
+if (~relic_crop_full(banana) = true) { // relic hook
     mes("You don't have enough room in your inventory.");
     return;
 }
 
 // Temp note: dur does not need updated
 loc_change(loc_param(next_loc_stage), 500);
-inv_add(inv, banana, 1);
+~relic_picked(banana); // relic hook
 
 mes("You pick a banana.");
 sound_synth(pick, 1, 0);

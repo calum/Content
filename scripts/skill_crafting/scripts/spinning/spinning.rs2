@@ -26,7 +26,7 @@ switch_obj (last_useitem)
         inv_add(inv, viking_golden_wool, 1);
         mes("You spin the fleece into some golden string.");
         stat_advance(crafting, 25);
-        p_delay(2);
+        p_delay(~relic_flow_step(2)); // relic hook
     case ball_of_wool : ~objbox(ball_of_wool, "You have already spun this wool.", 250, 0, divide(^objbox_height, 2));
     case bow_string : ~objbox(bow_string, "You have already spun this bow string.", 250, 0, divide(^objbox_height, 2));
     case viking_golden_wool : ~objbox(viking_golden_wool, "You have already spun this wool.", 250, 0, divide(^objbox_height, 2));
@@ -84,7 +84,7 @@ if (afk_event = ^true) {
 anim(human_spinningwheel, 0);
 loc_anim(spinningwheel);
 sound_synth(spinning, 1, 0);
-weakqueue*(crafting_spinning, 3)($obj, $struct, $amt, loc_type, loc_coord);
+weakqueue*(crafting_spinning, ~relic_flow_delay(3))($obj, $struct, $amt, loc_type, loc_coord); // relic hook
 
 [label,process_spin](obj $spinning_obj, struct $struct, int $amt, loc $loc, coord $coord)
 if (inv_total(inv, $spinning_obj) = 0) {
@@ -99,7 +99,7 @@ if(loc_find($coord, $loc) = true) {
     anim(human_spinningwheel, 0);
     loc_anim(spinningwheel);
     sound_synth(spinning, 1, 0);
-    weakqueue*(crafting_spinning, 2)($spinning_obj, $struct, $amt, $loc, $coord);
+    weakqueue*(crafting_spinning, ~relic_flow_delay(2))($spinning_obj, $struct, $amt, $loc, $coord); // relic hook
 }
 
 [queue,crafting_spinning](obj $spinning_obj, struct $struct, int $amt, loc $loc, coord $coord)
@@ -137,4 +137,4 @@ inv_add(inv, struct_param($struct, product), 1);
 ~relic_task_obj(struct_param($struct, product), 1); // relic hook
 mes(struct_param($struct, productmessage));
 stat_advance(crafting, struct_param($struct, productexp));
-p_delay(2);
+p_delay(~relic_flow_step(2)); // relic hook

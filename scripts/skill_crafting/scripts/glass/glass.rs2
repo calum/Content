@@ -86,7 +86,7 @@ if (stat(crafting) < $level) {
 [label,process_glassblowing](namedobj $glass_item, string $name, int $level, int $exp, int $process_count)
 anim(human_glassblowing, 0);
 if (%action_delay < map_clock) {
-    %action_delay = add(map_clock, 2);
+    %action_delay = add(map_clock, ~relic_flow_delay(2)); // relic hook
 }
 weakqueue*(crafting_glass, sub(%action_delay, map_clock))($glass_item, $name, $level, $exp, $process_count);
 
@@ -112,5 +112,5 @@ if(sub($process_count, 1) < 1) {
     anim(null, 20);
     return;
 }
-%action_delay = add(map_clock, 2);
+%action_delay = add(map_clock, ~relic_flow_delay(2)); // relic hook
 @process_glassblowing($item, $name, $level, $exp, sub($process_count, 1));

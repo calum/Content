@@ -87,18 +87,18 @@ if (stat(fishing) < 53) {
     return(false);
 }
 // check if they have fishing equipment
-if (inv_total(inv, oily_fishing_rod) < 1) {
+if (inv_total(inv, oily_fishing_rod) < 1 & ~relic_has(32) = 0) { // relic hook
     anim(null, 0);
     ~mesbox("You need a flame-proof fishing rod to bait these fish.");
     return(false);
 }
-if (inv_total(inv, fishing_bait) < 1) {
+if (inv_total(inv, fishing_bait) < 1 & ~relic_has(32) = 0) { // relic hook
     anim(null, 0);
     ~mesbox("You don't have any fishing bait left.");
     return(false);
 }
 // check if inv is full
-if (inv_freespace(inv) < 1 & ~relic_has(27) = 0 & inv_total(inv, fishing_bait) > 1) {
+if (inv_freespace(inv) < 1 & ~relic_has(27) = 0 & ~relic_bait_count(fishing_bait) > 1) { // relic hook
     anim(null, 0);
     ~mesbox("You can't carry any more eels.");
     return(false);

@@ -39,7 +39,7 @@ if_close; // have to close for some reason
 anim(human_smithing, 0);
 sound_synth(anvil_4, 1, 0);
 // 6 tick delay https://youtu.be/YJmY-RN3MuA?t=86
-p_delay(6);
+p_delay(~relic_flow_step(6)); // relic hook
 ~mesbox("Even for an experienced armourer it is not an easy|task, but eventually it is ready.  You have restored|the dragon square shield to it's former glory.");
 // https://storage.googleapis.com/tannerdino/images/dragonsquare.png // archive date 2005-03-22
 //~mesbox("Even for an experienced armourer it is not an easy task, but eventually it is ready. You have restored the dragon square shield to its former glory.");

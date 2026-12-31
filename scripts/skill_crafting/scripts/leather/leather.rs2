@@ -137,7 +137,7 @@ if($product = hardleather_body) {
 [label,process_leather_crafting](dbrow $product_data, namedobj $product, int $count, namedobj $leather, int $leather_count, int $level)
 anim(human_leather_crafting, 0);
 if (%action_delay < map_clock) {
-    %action_delay = add(map_clock, 2);
+    %action_delay = add(map_clock, ~relic_flow_delay(2)); // relic hook
 }
 weakqueue*(craft_leather_queue, sub(%action_delay, map_clock))($product_data, $product, $count, $leather, $leather_count, $level);
 
@@ -184,7 +184,7 @@ if($count < 1) {
     anim(null, 20);
     return;
 }
-%action_delay = calc(map_clock + 2);
+%action_delay = calc(map_clock + ~relic_flow_delay(2)); // relic hook
 @process_leather_crafting($product_data, $product, $count, $leather, $leather_count, $level);
 
 [label,craft_leather_interface]

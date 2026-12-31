@@ -38,7 +38,7 @@ if (stat(woodcutting) < $level) {
     return;
 }
 // check inv space 2nd
-if (inv_freespace(inv) < 1 & ~relic_has(11) = 0) { // relic hook
+if (inv_freespace(inv) < 1 & ~relic_logs_leave($product) = false) { // relic hook
     anim(null, 0);
     // osrs specifies the log name, but old videos do not.
     // https://youtu.be/str4rRd9mt8?t=152
@@ -143,7 +143,7 @@ if (stat(woodcutting) < $level) {
     return;
 }
 // check inv space
-if (inv_freespace(inv) < 1 & ~relic_has(11) = 0) { // relic hook
+if (inv_freespace(inv) < 1 & ~relic_logs_leave($product) = false) { // relic hook
     anim(null, 0);
     // https://youtu.be/str4rRd9mt8?t=152
     mes("Your inventory is too full to hold any more logs.");
@@ -172,15 +172,15 @@ if ($respawnrate = 0) {
     $respawnrate = add(120, random(80));
     $deplete_chance = 0;
 }
-if (stat_random(woodcutting, $tree_chance_low, $tree_chance_high) = true) {
+if (~relic_retry(stat_random(woodcutting, $tree_chance_low, $tree_chance_high)) = true) { // relic hook
     def_namedobj $product = db_getfield($data, woodcutting_trees:product, 0);
     if (~leif_intercept_wood($product) = true) {
         // Intercept for Miscellania, you don't get the wood.
     } else {
         mes("You get some <lowercase(oc_name($product))>.");
-        stat_advance(woodcutting, db_getfield($data, woodcutting_trees:productexp, 0));
-        ~relic_gathered($product, 11); // relic hook
-        ~relic_task_tool($axe); // relic hook
+        ~relic_gather_xp(woodcutting, db_getfield($data, woodcutting_trees:productexp, 0)); // relic hook
+        ~relic_chopped($product); // relic hook
+        ~relic_task_tool(~relic_real_tool($axe)); // relic hook
     }
     if (random($deplete_chance) = 0 & ~relic_has(11) = 0) { // relic hook
         $respawnrate = ~scale_by_playercount($respawnrate);
@@ -193,6 +193,7 @@ p_oploc(3);
 
 // check if player has axe and level, ifso return best axe
 [proc,woodcutting_axe_checker](boolean $print_mes)(namedobj)
+if (~relic_has(32) = 1) return(rune_axe); // relic hook
 def_int $level = stat(woodcutting);
 def_obj $obj1 = inv_getobj(worn, ^wearpos_rhand);
 // no wc req in 2004, this is also the case in rsc. Heres a guide from 2004 that says so :

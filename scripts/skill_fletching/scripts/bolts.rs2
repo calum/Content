@@ -48,6 +48,7 @@ if ($sound ! null) {
     sound_synth($sound, 1, 0);
 }
 mes("You use your chisel to fletch small bolt tips.");
+~relic_tips_all($item, $data); // relic hook
 
 
 [label,make_bolts](obj $bolt_tips)
@@ -70,6 +71,7 @@ if (stat(fletching) < $level) {
 def_namedobj $product;
 def_int $max_count;
 $product, $max_count = db_getfield($data, fletching_table:product, 0);
+$max_count = ~relic_fletch_cap($max_count); // relic hook
 def_int $tip_count = min(inv_total(inv, $bolt_tips), $max_count);
 def_int $bolt_count = min(inv_total(inv, bolt), $max_count);
 def_int $bolts_count = min($tip_count, $bolt_count);

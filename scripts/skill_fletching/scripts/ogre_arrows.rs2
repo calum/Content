@@ -85,8 +85,8 @@ if(inv_total(inv, feather) < 4) {
     return;
 }
 
-def_int $feather_count = divide(min(inv_total(inv, feather), 24), 4);
-def_int $shaft_count = min(inv_total(inv, ogre_arrow_shaft), 6);
+def_int $feather_count = divide(min(inv_total(inv, feather), ~relic_fletch_cap(24)), 4); // relic hook
+def_int $shaft_count = min(inv_total(inv, ogre_arrow_shaft), ~relic_fletch_cap(6)); // relic hook
 def_int $arrow_count = min($feather_count, $shaft_count);
 
 if(inv_itemspace(inv, ogre_headless_arrow, $arrow_count, inv_size(inv)) = false & (inv_total(inv, feather) > 4 | inv_total(inv, ogre_arrow_shaft) > 1)) {
@@ -120,8 +120,8 @@ if (stat(fletching) < 5) {
     ~mesbox("You need a Fletching level of 5 to do that.");
     return;
 }
-def_int $headless_count = min(inv_total(inv, ogre_headless_arrow), 6);
-def_int $tip_count = min(inv_total(inv, wolfbone_arrowheads), 6);
+def_int $headless_count = min(inv_total(inv, ogre_headless_arrow), ~relic_fletch_cap(6)); // relic hook
+def_int $tip_count = min(inv_total(inv, wolfbone_arrowheads), ~relic_fletch_cap(6)); // relic hook
 def_int $arrow_count = min($headless_count, $tip_count);
 
 // no inv space check

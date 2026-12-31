@@ -157,65 +157,65 @@ def_int $level = stat(fishing);
 if (stat_random(fishing, 10, 10) = true) {
     inv_add(inv, leather_boots, 1);
     mes("You catch some boots.");
-    stat_advance(fishing, 10);
+    ~relic_gather_xp(fishing, 10); // relic hook
 }
 // seaweed
 if (stat_random(fishing, 10, 10) = true) {
     inv_add(inv, seaweed, 1);
     mes("You catch some seaweed.");
-    stat_advance(fishing, 1);
+    ~relic_gather_xp(fishing, 1); // relic hook
 }
 // leather gloves
 if (stat_random(fishing, 5, 5) = true) {
     inv_add(inv, leather_gloves, 1);
     mes("You catch some gloves.");
-    stat_advance(fishing, 10);
+    ~relic_gather_xp(fishing, 10); // relic hook
 }
 // mackerel
-if (stat_random(fishing, 5, 65) = true) {
-    inv_add(inv, raw_mackerel, 1);
+if (~relic_retry(stat_random(fishing, 5, 65)) = true) { // relic hook
+    ~relic_net_fish(raw_mackerel); // relic hook
     ~relic_task_obj(raw_mackerel, 1); // relic hook
     mes("You catch a mackerel.");
-    stat_advance(fishing, 200);
+    ~relic_gather_xp(fishing, 200); // relic hook
 }
 // another mackerel
 if (stat_random(fishing, 10, 10) = true) {
-    inv_add(inv, raw_mackerel, 1);
+    ~relic_net_fish(raw_mackerel); // relic hook
     ~relic_task_obj(raw_mackerel, 1); // relic hook
     mes("You catch a mackerel.");
-    stat_advance(fishing, 200);
+    ~relic_gather_xp(fishing, 200); // relic hook
 }
 // oyster
 if (stat_random(fishing, 3, 7) = true) {
     inv_add(inv, oystershell, 1);
     mes("You catch an oyster shell.");
-    stat_advance(fishing, 100);
+    ~relic_gather_xp(fishing, 100); // relic hook
 }
 // casket
 if (stat_random(fishing, 1, 2) = true) {
     inv_add(inv, casket, 1);
     ~relic_task_obj(casket, 1); // relic hook
     mes("You catch a casket.");
-    stat_advance(fishing, 100);
+    ~relic_gather_xp(fishing, 100); // relic hook
 }
 // cod
 if ($level < 23) {
     return;
 }
 if (stat_random(fishing, 4, 55) = true) {
-    inv_add(inv, raw_cod, 1);
+    ~relic_net_fish(raw_cod); // relic hook
     ~relic_task_obj(raw_cod, 1); // relic hook
     mes("You catch a cod.");
-    stat_advance(fishing, 450);
+    ~relic_gather_xp(fishing, 450); // relic hook
 }
 // bass
 if ($level < 46) {
     return;
 }
 if (stat_random(fishing, 3, 40) = true) {
-    inv_add(inv, raw_bass, 1);
+    ~relic_net_fish(raw_bass); // relic hook
     mes("You catch a bass.");
-    stat_advance(fishing, 1000);
+    ~relic_gather_xp(fishing, 1000); // relic hook
 }
 
 // oysters and casket ops

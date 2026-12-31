@@ -26,12 +26,12 @@ if (afk_event = ^true) {
 mes("You heat the steel bar into a liquid state.");
 anim(human_furnace, 0);
 sound_synth(furnace, 1, 0);
-p_delay(4); // this delay is 2t faster in osrs, furnace anim overides pickupfloor if this delay is too fast
+p_delay(~relic_flow_step(4)); // relic hook // this delay is 2t faster in osrs, furnace anim overides pickupfloor if this delay is too fast
 mes("You pour the molten metal into your cannonball mould.");
 anim(human_pickupfloor, 0);
-p_delay(0);
+if (~relic_flow_ticks(3) = 3) p_delay(0); // relic hook
 mes("The molten metal cools slowly to form 4 cannonballs.");
-p_delay(2);
+if (~relic_flow_ticks(3) = 3) p_delay(2); // relic hook
 anim(human_pickupfloor, 0);
 mes("You remove the cannonballs from the mould.");
 inv_del(inv, steel_bar, 1);

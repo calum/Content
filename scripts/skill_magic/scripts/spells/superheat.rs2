@@ -65,7 +65,7 @@ if ($ore2 ! null) {
 }
 inv_add(inv, $bar, 1);
 ~relic_task_obj($bar, 1); // relic hook
-p_delay(1);
+p_delay(calc(~relic_flow_ticks(3) - 2)); // relic hook
 
 if (afk_event = ^true) {
     ~macro_event_general_spawn(~macro_event_set_random);

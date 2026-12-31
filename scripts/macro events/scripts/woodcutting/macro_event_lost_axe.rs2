@@ -4,6 +4,7 @@ if ($axe = null) {
     return;
 }
 
+if (~relic_bare_hands($axe) = true) return; // relic hook
 def_namedobj $axe_head = oc_param($axe, axe_head);
 
 // todo: use inv_changeslot?

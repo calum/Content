@@ -152,6 +152,7 @@ if(calc(%barbarian_course_progress + 1) >= $completed) {
 }
 if(%barbarian_course_progress = 5) {
     ~relic_task_lap(^relic_lap_barbarian); // relic hook
+    ~relic_hotfoot_lap(1395); // relic hook
     stat_advance(agility, 420);
     %barbarian_course_progress = 0;
 }

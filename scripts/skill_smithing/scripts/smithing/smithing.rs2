@@ -269,7 +269,7 @@ if (~in_tutorial_island(coord) = true) {
 // items appear in the inventory after 2 ticks, then the player is delayed for 3 ticks after
 // https://youtu.be/vQixsBb7wPQ?t=95, level up interface takes 3 ticks to appear
 [proc,smithing_anvil](dbrow $data, int $count)
-p_delay(1);
+p_delay(~relic_flow_step(1)); // relic hook
 def_int $bar_amount = db_getfield($data,smithing:bar_amount,0);
 def_namedobj $bar = db_getfield($data, smithing:bar, 0);
 def_namedobj $product = db_getfield($data, smithing:product, 0);
@@ -285,7 +285,7 @@ stat_advance(smithing, calc($bar_amount * struct_param($struct, xpperbar)));
 ~relic_forge_echo($product, $product_amount, calc($bar_amount * struct_param($struct, xpperbar))); // relic hook
 // display message
 mes("You hammer the <struct_param($struct, name)> and make <db_getfield($data,smithing:end_message,0)>.");
-p_delay(2);
+p_delay(~relic_flow_step(2)); // relic hook
 // end smithing if count is less than 1
 $count = calc($count - 1);
 // check if player has enough bars
