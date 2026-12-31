@@ -4,7 +4,9 @@
 mes("You eat the cooked slimey eel - ummm, slimey!");
 sound_synth(eat, 1, 0);
 anim(human_eat, 0);
-inv_delslot(inv, last_slot);
+if (~relic_keeps_food(last_item) = false) { // relic hook
+    inv_delslot(inv, last_slot);
+}
 def_int $hitpoints = stat(hitpoints);
 def_int $heal = add(random(5),6);
 if ($hitpoints < stat_base(hitpoints)) {

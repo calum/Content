@@ -37,6 +37,7 @@ if_close;
 def_synth $sound;
 def_int $rand;
 // not sure if this damage is supposed to be queued or not
+$damage = ~relic_fervour_block($damage); // relic hook
 damage(uid, ^hitmark_poison, $damage);
 if (gender() = ^gender_male) {
     $rand = random(3);

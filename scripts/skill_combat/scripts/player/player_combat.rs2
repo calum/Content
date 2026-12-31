@@ -17,6 +17,7 @@ if (($attackrange <= 1 & ~player_in_combat_check = false) | npc_range(coord) > $
 if (~player_in_combat_check = false) {
     return;
 }
+~relic_minion_mark; // relic hook
 if (~sa_enabled = true) {
     @player_special_attack;
 }
@@ -38,6 +39,7 @@ if (($attackrange <= 1) | npc_range(coord) > $attackrange) {
 @player_combat_start_nomulti;
 
 [label,player_combat_start_nomulti]
+~relic_minion_mark; // relic hook
 if (~sa_enabled = true) {
     @player_special_attack;
 }

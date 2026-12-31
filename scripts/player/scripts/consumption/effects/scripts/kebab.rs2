@@ -2,7 +2,9 @@
 mes("You eat the kebab.");
 sound_synth(eat, 1, 0);
 anim(human_eat, 0);
-inv_delslot(inv, last_slot);
+if (~relic_keeps_food(last_item) = false) { // relic hook
+    inv_delslot(inv, last_slot);
+}
 // wiki data from 17229 kebabs
 // todo: figure out the order these go in. This is important because theres hp checks in some of these
 def_int $random = random(32);

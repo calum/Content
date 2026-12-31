@@ -9,7 +9,9 @@ def_obj $snail = last_item;
 mes("You eat the cooked snail - ummm, slimey!");
 sound_synth(eat, 1, 0);
 anim(human_eat, 0);
-inv_delslot(inv, last_slot);
+if (~relic_keeps_food(last_item) = false) { // relic hook
+    inv_delslot(inv, last_slot);
+}
 def_int $hitpoints = stat(hitpoints);
 def_int $heal = ~random_range($low, $high);
 if ($hitpoints < stat_base(hitpoints)) {
