@@ -177,5 +177,6 @@ if (db_getfieldcount($spell_data, magic_spell_table:sound_fail) > 0) {
 // splash sound would play here, doesnt exist in this rev?
 // sound_synth(, 0, $duration);
 spotanim_pl(failedspell_impact, 92, $duration);
+def_int $splash = ~mastery_damage_taken(0, npc_uid); // mastery hook: a splash is a 0 hit (J8)
 // splashing in osrs causes insta auto retal
 queue*(playerhit_n_retaliate, 0)(npc_uid);
