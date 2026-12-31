@@ -163,6 +163,7 @@ if (%if1 = 1) {
 
 buildappearance(worn);
 inv_del(inv, coins, 1000);
+~relic_hook(^relic_hook_haircut, 1); // relic hook
 
 if (npc_find(coord, hairdresser, 5, 0) = true) {
     ~chatnpc("<p,happy>Hope you like the new do!");
