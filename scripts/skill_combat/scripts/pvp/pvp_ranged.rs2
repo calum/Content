@@ -1,4 +1,5 @@
 [label,pvp_ranged_attack]
+if (~mrew_bp_pvp_refused = true) { return; } // reward hook
 if (~duel_arena_ranged_check = false) {
     return;
 }

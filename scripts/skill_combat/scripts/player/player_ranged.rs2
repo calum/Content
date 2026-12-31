@@ -47,6 +47,7 @@ if ($damage > 0 & $poison_severity > 0 & random(8) = 0) { // 1/8 chance to poiso
     // poison npc
     ~npc_poison_start(max(sub($poison_severity, 14), 0)); // lowered by 14 if ranged attack
 }
+~mrew_ranged_poison($damage); // reward hook
 
 p_opnpc(2);
 
@@ -63,6 +64,7 @@ if (npc_param(defend_sound) ! null) {
 ~mastery_after_ranged($damage, $ammo, calc($delay / 30)); // mastery hook
 
 [proc,player_ranged_check_ammo](obj $rhand)(obj)
+if ($rhand = mrew_toxic_blowpipe) { return(~mrew_bp_ammo); } // reward hook
 def_category $weapon_cat = oc_category($rhand);
 if ($weapon_cat ! weapon_bow & $weapon_cat ! weapon_crossbow) {
     return($rhand); // in this case, the rhand is the ammo.
@@ -96,10 +98,11 @@ else spotanim_pl(oc_param($ammo, proj_launch), 96, 0);
 def_int $delay = 30;
 switch_category(oc_category($rhand)) {
     case weapon_bow, weapon_crossbow : 
-        $delay = ~npc_projectile(coord, npc_uid, oc_param($ammo, proj_travel), 40, 36, 41, 15, 5, 11, 5);
+        $delay = ~npc_projectile(coord, npc_uid, ~mrew_ranged_proj($rhand, oc_param($ammo, proj_travel)), 40, 36, 41, 15, 5, 11, 5); // reward hook
         ~ranged_dropammo_npc($ammo, divide($delay, 30));
     case weapon_thrown, weapon_javelin : 
         $delay = ~npc_projectile(coord, npc_uid, oc_param($ammo, proj_travel), 40, 36, 32, 15, 0, 11, 5);
+        if ($rhand = mrew_toxic_blowpipe) { ~mrew_bp_spend($ammo, divide($delay, 30)); return($delay); } // reward hook
         ~ranged_dropammo_npc($ammo, divide($delay, 30));
         if (inv_total(worn, $ammo) = 0) {
             mes("That was your last one!");

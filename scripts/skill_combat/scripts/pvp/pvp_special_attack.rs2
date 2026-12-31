@@ -1,4 +1,5 @@
 [label,pvp_special_attack]
+if (~mrew_bp_pvp_refused = true) { return; } // reward hook
 if (.%death = ^true) {
     p_stopaction;
     return;

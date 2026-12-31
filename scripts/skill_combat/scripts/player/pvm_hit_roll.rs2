@@ -11,6 +11,7 @@ if (~damagetype_melee($damagetype) = true & npc_param(undead) = ^true & inv_tota
     $attack_roll = scale(7, 6, $attack_roll);
 }
 $attack_roll = ~relic_l6_combat_npc_roll($attack_roll); // relic hook
+$attack_roll = ~mrew_twisted_bow_roll($attack_roll, $damagetype); // reward hook
 return (~mastery_attack_roll($attack_roll, $damagetype)); // mastery hook
 
 [proc,pvm_defence_roll](int $damagetype)(int)

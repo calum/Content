@@ -45,6 +45,7 @@ if (inv_total(worn, holy_water) > 0) {
     }
 }
 
+$maxhit = ~mrew_twisted_bow_max($maxhit); // reward hook
 $maxhit = ~mastery_ranged_max($maxhit); // mastery hook
 return (~relic_dealt(min($maxhit, npc_param(max_dealt)))); // relic hook
 
