@@ -144,3 +144,16 @@
 143=hc_runner
 147=hc_seal_amber
 149=hc_seal_violet
+165=tm_earth
+166=tm_mossbank
+167=tm_deep
+168=tm_loam
+169=tm_bank
+170=tm_bank_moss
+171=tm_moss_a
+172=tm_moss_b
+173=tm_moss_c
+174=tm_leaf
+175=tm_root_ns
+176=tm_root_ew
+177=tm_path
