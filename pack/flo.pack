@@ -122,6 +122,17 @@
 121=cm_stone
 122=cm_dais
 123=cm_dais_dk
+124=tb_deep
+125=tb_ledge
+126=tb_rock
+127=tb_flag_a
+128=tb_flag_b
+129=tb_flag_c
+130=tb_scale
+131=tb_aisle
+132=tb_rune
+133=tb_silted
+134=tb_sea
 135=hc_dust
 136=hc_rock
 137=hc_flag_a
