@@ -581,6 +581,8 @@
 [command,world_flag_get](int $id)(int)
 // info: Custom: set a world-wide int flag (saved at once); setting 0 clears it
 [command,world_flag_set](int $id, int $value)
+// info: Custom: the active player starts (1) or stops (0) spectating: hidden, not hunted or collided with, cannot act in the world
+[command,spectate](int $on)
 // info: Get a param on the current npc
 [command,npc_param](param $param)(any)
 // info: Queue a script on a npc
