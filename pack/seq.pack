@@ -1726,3 +1726,10 @@
 1725=cm_sc_flame
 1726=cm_sc_bubble
 1727=cm_sc_embers
+1760=hc_dirge_idle
+1761=hc_knell_idle
+1762=hc_glide
+1763=hc_dirge_glide
+1764=hc_knell_glide
+1765=hc_sc_flame
+1766=hc_sc_bell
